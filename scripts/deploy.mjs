@@ -31,6 +31,15 @@ export function releaseSucceeded(deployment, sha, remainingGitBuilds) {
   return isLiveCommit(deployment, sha) && remainingGitBuilds === 0;
 }
 
+// Only the production deployment that served the domain before this release, once it is replaced.
+export function supersededDeployment(previous, current, projectId) {
+  const id = (deployment) => deployment?.id ?? deployment?.uid;
+  if (!previous || !current || !id(previous) || id(previous) === id(current)) return null;
+  if (previous.projectId !== projectId || current.projectId !== projectId) return null;
+  if (previous.target !== "production" || current.readyState !== "READY") return null;
+  return previous;
+}
+
 async function output(command, args) {
   const result = await execute(command, args, { cwd: root, maxBuffer: 8 * 1024 ** 2 });
   return result.stdout.trim();
@@ -80,6 +89,7 @@ async function main() {
   )).deployments, sha);
   // Resolve the serving domain: project.targets.production may point to a job still building.
   let live = await serving();
+  const previous = live;
 
   if (flags.has("--check")) {
     if (dirty) console.log("Working tree is dirty; check is read-only and will not deploy.");
@@ -154,8 +164,13 @@ async function main() {
         : `https://${SERVING_HOST} is ${live.readyState} and does not serve verified commit ${sha.slice(0, 7)}.`,
     );
   }
-  const seconds = ((Date.now() - started) / 1000).toFixed(1);
   console.log(`Verified https://${SERVING_HOST} is READY for ${sha.slice(0, 7)}.`);
+  const old = supersededDeployment(previous, live, link.projectId);
+  if (old) {
+    await api(`/v13/deployments/${old.id ?? old.uid}`, "DELETE");
+    console.log(`Deleted the previous production deployment: ${old.url}`);
+  }
+  const seconds = ((Date.now() - started) / 1000).toFixed(1);
   console.log(`End-to-end release time: ${seconds}s. Vercel CLI reports build time when a deployment ran.`);
 }
 

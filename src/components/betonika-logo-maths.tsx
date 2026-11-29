@@ -217,7 +217,7 @@ export function BetonikaLogoMaths() {
         <div className={styles.readout} aria-live="polite">
           {glyph ? (
             <>
-              <svg viewBox={`${glyph.x - 4} ${glyph.y - 4} ${glyph.width + 8} ${glyph.height + 8}`} aria-hidden="true">
+              <svg viewBox={`${glyph.x + glyph.width / 2 - 72} ${(glyph.row === 1 ? 0 : 192.51) - 4} 144 180.03`} aria-hidden="true">
                 <path d={glyph.d} />
               </svg>
               <dl>

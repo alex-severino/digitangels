@@ -14,8 +14,8 @@ export default function Home() {
       <Hero />
       <HaloPortal />
       <Manifesto />
-      <Disciplines />
       <Production />
+      <Disciplines />
       <WorkRail cards={selectedWorkCards} />
       <EducationBanner />
       <Contact />
