@@ -78,6 +78,7 @@ async function main() {
   const api = async (endpoint, method) => JSON.parse(await output("vercel", [
     "api", endpoint, "--scope", link.orgId,
     ...(method ? ["--method", method] : []),
+    ...(method === "DELETE" ? ["--dangerously-skip-permissions"] : []),
   ]));
   const serving = async () => {
     const live = await api(`/v13/deployments/${SERVING_HOST}`);
