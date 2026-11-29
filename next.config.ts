@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
+// Builds compile fresh. The experimental Turbopack build cache, restored from
+// the previous Vercel deployment, shipped a stale globals.css in a80ab77.
 const nextConfig: NextConfig = {
-  experimental: {
-    // Reuse compiler work from Vercel's restored .next/cache on later deploys.
-    turbopackFileSystemCacheForBuild: true,
-  },
   async rewrites() {
     return {
       beforeFiles: [
