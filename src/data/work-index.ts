@@ -112,7 +112,13 @@ export const workCards: WorkCard[] = [
   },
 ];
 
-const HIDDEN_PROJECTS = new Set(["digitangels", "designwise"]);
+const HIDDEN_PROJECTS = new Set([
+  "crowdy-house",
+  "hypernode",
+  "velvet-horizon",
+  "digitangels",
+  "designwise",
+]);
 
 export const selectedWorkCards = workCards.filter(
   (card) => !HIDDEN_PROJECTS.has(card.slug),

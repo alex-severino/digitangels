@@ -1,3 +1,4 @@
+import { BrandedProjectHero } from "@/components/project-hero";
 import { Media, ProjectGallery } from "@/components/project-media";
 import { GicleePreflightFilm } from "@/components/giclee-preflight-film";
 import {
@@ -15,6 +16,7 @@ import {
   serviceContactSheet,
   serviceVisuals,
 } from "@/data/giclee-club";
+import { gicleeHeroTheme } from "@/data/project-heroes";
 import styles from "./giclee-case-study.module.css";
 
 const FILE_CHECKER = "https://www.gicleeclub.com/ai-preflight";
@@ -37,35 +39,7 @@ const workflow = [
 export function GicleeCaseStudy() {
   return (
     <article className={styles.caseStudy}>
-      <header className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <div className={styles.heroMeta}>
-            <h1>{gicleeClub.title}</h1>
-            <span>Fine art print house · London</span>
-          </div>
-          <div className={styles.heroLead}>
-            <p className={styles.heroTitle}>
-              <span>Fine art</span>{" "}
-              <span className="dt-italic">Agentic AI</span>
-            </p>
-            <div className={styles.heroSummary}>
-              <p>
-                We gave Giclée Club a visual identity drawn from the print press
-                and built an agentic AI product that investigates how an artwork
-                file can go to print.
-              </p>
-              <a href="#preflight" className={styles.textLink}>
-                Meet the preflight agent <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <figure className={styles.heroFilm}>
-          <GicleePreflightFilm />
-          <figcaption>How preflight works · illustrated workflow</figcaption>
-        </figure>
-      </header>
+      <BrandedProjectHero project={gicleeClub} theme={gicleeHeroTheme} />
 
       <section id="preflight" className={styles.engine}>
         <div className={styles.lead}>
@@ -77,6 +51,11 @@ export function GicleeCaseStudy() {
             checker and PDF report are live. The agent is in private trial.
           </p>
         </div>
+
+        <figure className={styles.preflightFilm}>
+          <GicleePreflightFilm />
+          <figcaption>How preflight works · illustrated workflow</figcaption>
+        </figure>
 
         <ol className={styles.workflow}>
           {workflow.map(({ title, body }) => (

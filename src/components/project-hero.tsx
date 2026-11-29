@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { GicleeScan } from "@/components/giclee-scan";
 import type { ProjectHeroTheme } from "@/data/project-heroes";
 import type { Project } from "@/data/projects";
 import styles from "./project-hero.module.css";
@@ -80,16 +81,14 @@ function NuDataSignal() {
   );
 }
 
-/**
- * Header for projects without a bespoke case study, built like the Giclée
- * Club, Dvor and Studio Betonika headers and dressed in each project's own
- * colours and motif.
- */
 export function BrandedProjectHero({ project, theme }: { project: Project; theme: ProjectHeroTheme }) {
   const [summary, rest] = splitDescription(project.description);
+  const link = theme.sectionLink ?? project.link;
+  const externalLink = !theme.sectionLink;
 
   return (
     <header className={`${styles.hero} ${styles[theme.look]}`}>
+      {theme.look === "gicleeClub" ? <GicleeScan /> : null}
       {theme.look === "nuData" ? <NuDataScallop /> : null}
       <div className={styles.kicker}>
         <h1>{project.title}</h1>
@@ -104,9 +103,14 @@ export function BrandedProjectHero({ project, theme }: { project: Project; theme
         <div className={styles.summary}>
           <p>{summary}</p>
           {theme.note ? <p className={styles.note}>{theme.note}</p> : null}
-          {project.link ? (
-            <a className={styles.link} href={project.link.href} target="_blank" rel="noreferrer">
-              {project.link.label} ↗
+          {link ? (
+            <a
+              className={styles.link}
+              href={link.href}
+              target={externalLink ? "_blank" : undefined}
+              rel={externalLink ? "noreferrer" : undefined}
+            >
+              {link.label} <span aria-hidden="true">{externalLink ? "↗" : "↓"}</span>
             </a>
           ) : null}
         </div>

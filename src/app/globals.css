@@ -173,12 +173,12 @@
 }
 
 /* The chrome fill only paints inside the box, so it is padded around the dot
-   of the j, descenders and italic overhang. Negative margins cancel the
-   padding, leaving the line itself to set the gap under the capitals. */
+   of the j, descenders and italic overhang. The left margin indents the
+   accent line under the capitals. */
 .dt-stack-accent {
   display: block;
   width: fit-content;
-  margin: -0.12em -0.14em -0.34em -0.14em;
+  margin: -0.12em -0.14em -0.34em 0.7em;
   padding: 0.12em 0.14em 0.34em 0.24em;
   line-height: 0.92;
   letter-spacing: -0.04em;

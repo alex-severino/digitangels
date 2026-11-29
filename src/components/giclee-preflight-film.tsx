@@ -17,7 +17,7 @@ export function GicleePreflightFilm() {
     return (
       <video
         ref={videoRef}
-        className={styles.heroVideo}
+        className={styles.filmVideo}
         src={preflightFilm.src}
         poster={preflightFilm.poster}
         aria-label={preflightFilm.alt}
@@ -39,8 +39,7 @@ export function GicleePreflightFilm() {
           width: 3840,
           height: 1750,
         }}
-        priority
-        className={styles.heroVideo}
+        className={styles.filmVideo}
       />
       <span className={styles.filmAction}>
         <span aria-hidden="true">▶</span> Play preflight film

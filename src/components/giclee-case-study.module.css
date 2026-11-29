@@ -8,113 +8,15 @@
   color: var(--ink);
 }
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding-top: clamp(6.4rem, 10vw, 10rem);
-  /* Brand violet, warming to the palette's violet-to-rose gradient. */
-  background:
-    radial-gradient(ellipse 70% 55% at 92% 100%, #f15791b3, transparent 70%),
-    radial-gradient(ellipse 60% 45% at 100% 62%, #ee754f66, transparent 70%),
-    linear-gradient(160deg, #3c0087 0%, #5300b7 58%, #5f04b8 100%);
-  color: #fffaff;
-}
-
-.heroCopy { position: relative; padding-inline: var(--gutter); }
-
-.heroMeta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  position: relative;
-  padding-block-start: 0.9rem;
-  border-top: 1px solid #f7e7ff55;
-}
-
-/* The brand palette, printed on the rule like a colour bar. */
-.heroMeta::before {
-  position: absolute;
-  top: -2px;
-  left: 0;
-  width: clamp(8rem, 14vw, 13rem);
-  height: 4px;
-  background: linear-gradient(90deg,
-    #7241ff 0 12.5%, #cb8deb 0 25%, #ffb5e1 0 37.5%, #ff5987 0 50%,
-    #feac07 0 62.5%, #ff8241 0 75%, #14b674 0 87.5%, #276bfc 0);
-  transform-origin: left;
-  /* Printed in like a pass of the print head. */
-  animation: gc-print 1.2s var(--ease-out) 0.3s both;
-  content: "";
-}
-
-@keyframes gc-print {
-  from { transform: scaleX(0); }
-}
-
-.heroMeta h1 {
-  font-size: clamp(1rem, 1.75vw, 1.5rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-}
-
-.heroMeta span, .heroFilm figcaption, .printTest figcaption, .measurement p {
+.preflightFilm figcaption, .printTest figcaption, .measurement p {
   font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(0.64rem, 0.9vw, 0.78rem);
+  font-size: clamp(0.68rem, 0.9vw, 0.78rem);
   letter-spacing: 0.095em;
   line-height: 1.5;
   text-transform: uppercase;
 }
 
-.heroMeta span { color: #e0cfe9; text-align: right; }
-
-.heroLead {
-  display: grid;
-  grid-template-columns: minmax(0, 1.62fr) minmax(0, 0.8fr);
-  align-items: end;
-  gap: clamp(2rem, 5vw, 6rem);
-  margin-block: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 3.75vw, 4rem);
-}
-
-.heroTitle {
-  display: grid;
-  font-size: clamp(4rem, 11.5vw, 13rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 0.81;
-}
-
-.heroTitle span:last-child { color: #ffb5e1; letter-spacing: -0.03em; padding-inline-end: 0.1em; }
-.heroSummary {
-  position: relative;
-  padding: clamp(1.25rem, 2.2vw, 2rem);
-  background: #fff;
-  color: #000;
-}
-
-/* The "We print for artists" poster: the white card sits on the amber-to-pink
-   sheet, with the brand's tilted bar grid in rose. */
-.heroSummary::before {
-  --sheet: clamp(1.75rem, 3.6vw, 3.75rem);
-  position: absolute;
-  z-index: -1;
-  inset: calc(var(--sheet) * -1) calc(var(--gutter) * -1) calc(clamp(2rem, 3.75vw, 4rem) * -1) calc(var(--sheet) * -1);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cdefs%3E%3Cpattern id='p' width='260' height='208' patternUnits='userSpaceOnUse' patternTransform='translate(-40 30) rotate(-18)'%3E%3Cg fill='none' stroke='%23ff5987' stroke-width='3'%3E%3Crect x='4' y='4' width='184' height='50'/%3E%3Crect x='134' y='108' width='184' height='50'/%3E%3Crect x='-126' y='108' width='184' height='50'/%3E%3C/g%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1400' height='1000' fill='url(%23p)'/%3E%3C/svg%3E") 0 0 / clamp(56rem, 88vw, 88rem) auto no-repeat,
-    linear-gradient(180deg, #ffac2c, #ffb0ca);
-  /* The sheet drifts along its bars, like paper feeding through the press. */
-  animation: gc-feed 22s ease-in-out infinite alternate;
-  content: "";
-}
-
-@keyframes gc-feed {
-  from { background-position: 0 -60px, 0 0; }
-  to { background-position: -143px -14px, 0 0; }
-}
-
-.heroSummary .textLink { color: #5300b7; }
-.heroSummary p, .lead p, .findingCopy p, .serviceNote p {
+.lead p, .findingCopy p, .serviceNote p {
   font-size: clamp(1.05rem, 1.6vw, 1.5rem);
   line-height: 1.45;
 }
@@ -137,9 +39,9 @@
 .textLink:hover span { transform: translate(0.16em, -0.12em); }
 .textLink:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
-.heroFilm { margin: 0; }
-.heroFilm figcaption { padding: 0.8rem var(--gutter); color: #eee0f7; }
-.heroVideo { display: block; width: 100%; height: auto; aspect-ratio: 3840 / 1750; background: #fff; object-fit: contain; }
+.preflightFilm { margin-block-end: clamp(2rem, 5vw, 5rem); }
+.preflightFilm figcaption { padding-block-start: 0.75rem; }
+.filmVideo { display: block; width: 100%; height: auto; aspect-ratio: 3840 / 1750; background: #fff; object-fit: contain; }
 
 .printTest { width: min(100%, 70rem); margin: 0 auto clamp(1.5rem, 3.5vw, 3rem); }
 .printTest figcaption { padding-top: 0.75rem; }
@@ -152,7 +54,7 @@
   text-align: left;
 }
 
-.filmStart:focus-visible, .heroVideo:focus-visible { outline: 2px solid var(--purple); outline-offset: -4px; }
+.filmStart:focus-visible, .filmVideo:focus-visible { outline: 2px solid var(--purple); outline-offset: -4px; }
 
 .filmAction {
   position: absolute;
@@ -254,15 +156,8 @@
 .serviceNote p { max-width: 39rem; }
 .closing { margin-top: clamp(1.2rem, 4vw, 3.5rem); }
 
-@media (max-width: 900px) {
-  .heroLead { grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); }
-  .heroTitle { font-size: clamp(3.65rem, 10.7vw, 6rem); }
-}
-
 @media (max-width: 700px) {
-  .heroLead, .lead, .workflow, .finding, .serviceNote { grid-template-columns: minmax(0, 1fr); }
-  .heroTitle { font-size: clamp(3.3rem, 15.4vw, 6.25rem); }
-  .heroSummary::before { left: calc(var(--gutter) * -1); }
+  .lead, .workflow, .finding, .serviceNote { grid-template-columns: minmax(0, 1fr); }
   .workflow { gap: 0.4rem; }
   .workflow li { padding-block: 0.8rem 1rem; }
   .serviceNote h3 { max-width: none; }
@@ -271,5 +166,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .textLink span, .filmAction { transition: none; }
-  .heroSummary::before, .heroMeta::before { animation: none; }
 }

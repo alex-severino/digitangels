@@ -9,7 +9,6 @@ import { LondonTime, Scramble } from "@/components/chrome/fx";
 const NAV_LINKS = [
   { href: "/#projects", label: "Work" },
   { href: "https://designwise.digitangels.com", label: "Design education" },
-  { href: "/digitangels", label: "Our branding" },
   { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ] as const;
@@ -17,7 +16,6 @@ const NAV_LINKS = [
 const MENU_LINKS = [
   { href: "/#projects", label: "Projects" },
   { href: "https://designwise.digitangels.com", label: "Design Education" },
-  { href: "/digitangels", label: "Our Branding" },
   { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ] as const;

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BetonikaGlyphSpecimens } from "@/components/betonika-glyphs";
 import { BetonikaHouse, BetonikaLockup } from "@/components/betonika-logo";
 import { BetonikaLogoMaths } from "@/components/betonika-logo-maths";
+import { BetonikaWarpGrid } from "@/components/betonika-warp-grid";
 import { Media } from "@/components/project-media";
 import { COLORWAYS } from "@/data/betonika-logo";
 import { STUDIO_URL, studioDesktop, studioMobile, studioMotion } from "@/data/studio-projects";
@@ -11,6 +12,7 @@ export function StudioBetonikaCaseStudy() {
   return (
     <article className={`${styles.caseStudy} ${styles.studioCase}`}>
       <header className={`${styles.hero} ${styles.studioHero}`}>
+        <BetonikaWarpGrid className={styles.warpGrid} />
         <div className={styles.kicker}><h1>Studio Betonika</h1><span>Type · motion · web</span></div>
         <div className={styles.heroLead}>
           <p className={styles.title}>Cast in <em>type</em></p>
