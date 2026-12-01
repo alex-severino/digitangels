@@ -5,12 +5,16 @@ export type WorkCard = {
   title: string;
   thumbnail: MediaItem;
   tags: string[];
-  contain?: boolean;
   naturalColor?: boolean;
-  /** Brand bars filling the frame above and below a wide thumbnail. */
+  /** Brand bars filling the frame above and below a wider film. */
   frame?: "gicleeBars";
+  /**
+   * Background around a thumbnail that isn't 16:10, matched to its edges so it
+   * is shown whole instead of cropped.
+   */
+  matte?: string;
   /** Animated thumbnail rendered in place of `thumbnail` on the work rail. */
-  motion?: "dvor-pour";
+  motion?: "dvor-pour" | "vivian-converge";
 };
 
 export function projectHref(slug: string) {
@@ -40,8 +44,8 @@ export const workCards: WorkCard[] = [
       width: 1440,
       height: 900,
     },
+    motion: "vivian-converge",
     tags: ["agentic AI", "RAG", "iOS app"],
-    contain: true,
     naturalColor: true,
   },
   {
@@ -55,7 +59,6 @@ export const workCards: WorkCard[] = [
     },
     tags: ["agentic AI", "product design", "e-commerce"],
     frame: "gicleeBars",
-    contain: true,
     naturalColor: true,
   },
   {
@@ -70,7 +73,6 @@ export const workCards: WorkCard[] = [
       height: 900,
     },
     tags: ["naming, branding", "PRODUCT BRANDING", "BRANDING IN UX"],
-    contain: true,
     naturalColor: true,
   },
   {
@@ -78,7 +80,8 @@ export const workCards: WorkCard[] = [
     title: "Arts Workers United",
     thumbnail: { type: "video", src: "/work/thumbnails/art-workers-united.mp4" },
     tags: ["digital branding", "digital design", "no code development"],
-    contain: true,
+    // The film's black nav bar above, its white page below.
+    matte: "linear-gradient(#000 50%, #fcfffc 50%)",
   },
   {
     slug: "nu-data",
@@ -90,7 +93,7 @@ export const workCards: WorkCard[] = [
       height: 1300,
     },
     tags: ["AI product design", "MVP", "data visualisation"],
-    contain: true,
+    matte: "#fef7ee",
   },
   {
     slug: "studio-betonika",
@@ -101,6 +104,7 @@ export const workCards: WorkCard[] = [
       poster: "/projects/studio-betonika/logo-animation.png",
     },
     tags: ["brand identity", "custom lettering", "website"],
+    matte: "#1a1a1a",
   },
   {
     slug: "dvor",
@@ -120,7 +124,6 @@ export const workCards: WorkCard[] = [
     title: "Hypernode",
     thumbnail: { type: "video", src: "/work/thumbnails/hypernode.mp4" },
     tags: ["B2B e-commerce platform", "user research", "internal tools"],
-    contain: true,
   },
   {
     slug: "velvet-horizon",

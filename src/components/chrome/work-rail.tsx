@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { DvorPour } from "@/components/dvor-pour";
 import { Media } from "@/components/project-media";
+import { VivianConverge } from "@/components/vivian-converge";
 import { useScrollProgress } from "@/components/chrome/scene";
 import { projectHref, type WorkCard } from "@/data/work-index";
 
@@ -67,24 +68,29 @@ export function WorkRail({ cards }: { cards: WorkCard[] }) {
                 key={card.slug}
                 href={projectHref(card.slug)}
                 data-cursor="View"
-                className="dt-card group relative w-[84vw] shrink-0 md:w-[58vw] lg:w-[48vw]"
+                className="dt-card group relative w-[84vw] shrink-0 self-start md:w-[58vw] lg:w-[48vw]"
               >
                 <div
                   className={`dt-card-media relative aspect-[16/10] overflow-hidden bg-[#111]${
-                    card.contain ? " is-contain" : ""
-                  }${card.naturalColor ? " is-color" : ""}${card.frame === "gicleeBars" ? " is-giclee-bars" : ""}`}
+                    card.naturalColor ? " is-color" : ""
+                  }${card.frame === "gicleeBars" ? " is-giclee-bars" : ""}`}
                 >
-                  {card.motion === "dvor-pour" ? (
-                    <DvorPour className="h-full w-full" />
-                  ) : (
-                    <Media
-                      item={card.thumbnail}
-                      priority={index < 2}
-                      className={`h-full w-full ${
-                        card.contain ? "object-contain" : "object-cover"
-                      }`}
-                    />
-                  )}
+                  <div
+                    className="dt-card-art absolute inset-0"
+                    style={card.matte ? { background: card.matte } : undefined}
+                  >
+                    {card.motion === "dvor-pour" ? (
+                      <DvorPour className="h-full w-full" />
+                    ) : card.motion === "vivian-converge" ? (
+                      <VivianConverge className="h-full w-full" />
+                    ) : (
+                      <Media
+                        item={card.thumbnail}
+                        priority={index < 2}
+                        className={`h-full w-full ${card.frame || card.matte ? "object-contain" : "object-cover"}`}
+                      />
+                    )}
+                  </div>
                   <div className="dt-card-sheen pointer-events-none absolute inset-0" />
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-6">
