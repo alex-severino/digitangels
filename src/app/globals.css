@@ -676,11 +676,12 @@ html[data-seen] .dt-preloader {
   30%, 100% { transform: translateX(1100px); }
 }
 
-.dt-vv-tilt {
-  animation: dt-vv-tilt 5.6s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+/* The accent bars slide in from the left, hold, and slide out to the right. */
+.dt-vv-slide {
+  animation: dt-vv-slide 5.6s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
 }
 
-@keyframes dt-vv-tilt {
+@keyframes dt-vv-slide {
   0% { opacity: 0; transform: translateX(-80px); }
   12%, 78% { opacity: 1; transform: none; }
   92%, 100% { opacity: 0; transform: translateX(80px); }

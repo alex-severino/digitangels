@@ -15,13 +15,31 @@ const H = 1000;
 
 /** Moves the pattern columns right until the last one meets the card's edge. */
 const DX = 109;
-/** Left edge of the patterns once moved: the leftmost tilted bar. */
-const PATTERNS_LEFT = 924;
+
+/** The brand's five-bar stack, run twice down the leftmost column, one bar to each row. */
+const BARS = ["#5000b4", "#7241ff", "#9b6dff", "#c4a3ff", "#eadbff"];
+/** Each bar is the logo's acute accent: 69.89 × 21.76, rising 17.29° to the right (wordmark.svg). */
+const ACCENT_ANGLE = 17.29;
+const BAR_X = 936;
+const BAR_W = 124;
+const BAR_H = (BAR_W * 21.76) / 69.89;
+const RAD = (ACCENT_ANGLE * Math.PI) / 180;
+/** Left edge of the patterns once moved: the bar column, with its bars tilted. */
+const PATTERNS_LEFT = DX + BAR_X - (BAR_W * Math.cos(RAD) + BAR_H * Math.sin(RAD)) / 2;
+
+/** The rightmost column of rings: its outer stroke meets the card's right edge. */
+const RING = { rx: 37, ry: 42, stroke: 3.5 };
+const RING_CX = W - DX - RING.rx - RING.stroke / 2;
+const RING_EDGE = RING.ry + RING.stroke / 2;
+
+/** One row per ring, spaced so the first and last rings touch the top and bottom edges. */
+const ROWS = 10;
+const rowY = (i: number) => RING_EDGE + (i * (H - 2 * RING_EDGE)) / (ROWS - 1);
 
 /** The V fills the space left of the patterns, with equal margins either side and centred vertically. */
-const S = 0.78;
-const V_WIDTH = (996 - 27.5) * S;
-const OX = (PATTERNS_LEFT - V_WIDTH) / 2 - 27.5 * S;
+const MARGIN = 84;
+const S = (PATTERNS_LEFT - 2 * MARGIN) / (996 - 27.5);
+const OX = MARGIN - 27.5 * S;
 const OY = H / 2 - ((126 + 894.5) / 2) * S;
 const at = (x: number, y: number) => `${(OX + x * S).toFixed(1)},${(OY + y * S).toFixed(1)}`;
 
@@ -35,14 +53,6 @@ const PLATES = [
 ];
 
 const BAND = { top: 0, bottom: H };
-
-/** The brand's five-bar stack, run twice to fill the height. */
-const TILTED_BARS = ["#5000b4", "#7241ff", "#9b6dff", "#c4a3ff", "#eadbff"];
-const BAR_ROWS = 10;
-const BAR_STEP = 102;
-
-const ROWS = 10;
-const ROW_STEP = H / ROWS;
 
 const repeat = (from: number, to: number, step: number) =>
   Array.from({ length: Math.ceil((to - from) / step) + 1 }, (_, i) => from + i * step);
@@ -97,7 +107,7 @@ export function VivianConverge({ className = "" }: { className?: string }) {
       ref={ref}
       role="img"
       aria-label="Vivian’s V printed on a Giclée Club brand sheet, beside the identity’s patterns"
-      className={`dt-vv relative isolate overflow-hidden bg-white ${className}`}
+      className={`dt-vv relative isolate overflow-hidden ${className}`}
     >
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
         <defs>
@@ -115,6 +125,9 @@ export function VivianConverge({ className = "" }: { className?: string }) {
             <polygon points={V} />
           </clipPath>
         </defs>
+
+        {/* A black ground across the whole sheet */}
+        <rect width={W} height={H} fill="#000" />
 
         {/* The V inks in while its colour plates slide into register */}
         <g className="dt-vv-logo">
@@ -137,19 +150,15 @@ export function VivianConverge({ className = "" }: { className?: string }) {
 
         {/* Basic patterns, one column each, from the top edge to the bottom and out to the right */}
         <g transform={`translate(${DX} 0)`}>
-          {Array.from({ length: BAR_ROWS }, (_, i) => (
-            <g
-              key={i}
-              transform={`translate(${920 - (i - (BAR_ROWS - 1) / 2) * 9} ${H / 2 + (i - (BAR_ROWS - 1) / 2) * BAR_STEP}) rotate(-18)`}
-            >
+          {BARS.concat(BARS).map((color, i) => (
+            <g key={i} className="dt-vv-slide dt-vv-loop" style={{ animationDelay: `${i * 0.14}s` }}>
               <rect
-                className="dt-vv-tilt dt-vv-loop"
-                x={-62}
-                y={-19}
-                width={124}
-                height={38}
-                fill={TILTED_BARS[i % TILTED_BARS.length]}
-                style={{ animationDelay: `${i * 0.14}s` }}
+                x={-BAR_W / 2}
+                y={-BAR_H / 2}
+                width={BAR_W}
+                height={BAR_H}
+                fill={color}
+                transform={`translate(${BAR_X} ${rowY(i)}) rotate(${-ACCENT_ANGLE})`}
               />
             </g>
           ))}
@@ -175,7 +184,7 @@ export function VivianConverge({ className = "" }: { className?: string }) {
             ))}
           </g>
 
-          <g className="dt-vv-scroll is-up dt-vv-loop" fill="#0e0e0e" style={{ "--period": "68px", animationDuration: "1.7s" } as React.CSSProperties}>
+          <g className="dt-vv-scroll is-up dt-vv-loop" fill="#fff" style={{ "--period": "68px", animationDuration: "1.7s" } as React.CSSProperties}>
             {repeat(BAND.top - 68, BAND.bottom + 68, 68).map((y) => (
               <rect key={y} x={1298} y={y} width={7} height={44} />
             ))}
@@ -187,15 +196,15 @@ export function VivianConverge({ className = "" }: { className?: string }) {
             ))}
           </g>
 
-          <g fill="#ffb5e1" stroke="#ffb5e1" strokeWidth={3.5}>
+          <g fill="#ffb5e1" stroke="#ffb5e1" strokeWidth={RING.stroke}>
             {Array.from({ length: ROWS }, (_, i) => (
               <ellipse
                 key={i}
                 className="dt-vv-ring dt-vv-loop"
-                cx={1452}
-                cy={ROW_STEP / 2 + i * ROW_STEP}
-                rx={37}
-                ry={42}
+                cx={RING_CX}
+                cy={rowY(i)}
+                rx={RING.rx}
+                ry={RING.ry}
                 style={{ animationDelay: `${i * 0.32}s` }}
               />
             ))}
