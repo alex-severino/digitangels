@@ -139,6 +139,183 @@
 .gicleeClub .link { color: var(--accent); }
 .gicleeClub .details ul { opacity: 0.9; }
 
+/* ───── Giclée Club Branding: the brand sheet's white, its basic patterns
+   printing in behind the copy, and the brand violet closing the header ───── */
+.gicleeBranding {
+  --ink: #0e0e0e;
+  --accent: #5000b4;
+  --rule: #0e0e0e40;
+  padding-bottom: 0;
+  background: #fff;
+}
+
+.gicleeBranding .title em {
+  width: fit-content;
+  margin: -0.14em -0.1em -0.1em -0.03em;
+  padding: 0.14em 0.1em 0.1em 0.03em;
+  background: linear-gradient(98deg, #5000b4, #7241ff 30%, #ff5987 72%, #feac07);
+  background-clip: text;
+  color: transparent;
+}
+
+.gbPatterns {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--top) + 3.2rem);
+  right: calc(var(--edge) * 0.5);
+  width: min(52vw, 50rem);
+  height: auto;
+  opacity: 0.8;
+  mask-image: linear-gradient(90deg, transparent, #000 10%);
+  pointer-events: none;
+}
+
+.gbBar, .gbSun, .gbChain, .gbRing { transform-box: fill-box; transform-origin: center; }
+.gbBar { animation: gb-print 8s var(--ease-out) calc(var(--i) * 220ms) infinite both; }
+.gbDash { animation: gb-feed 2.4s linear infinite; }
+.gbSun { animation: gb-turn 48s linear infinite; }
+.gbChain { animation: gb-chain 6s linear infinite; }
+.gbRing { animation: gb-ring 4.8s ease-in-out calc(var(--i) * 0.6s) infinite; }
+
+@keyframes gb-print {
+  0% { opacity: 0; transform: translateX(-18px); }
+  10%, 84% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes gb-feed { to { stroke-dashoffset: calc(var(--p) * -1); } }
+@keyframes gb-turn { to { transform: rotate(360deg); } }
+@keyframes gb-chain { to { transform: translateY(76px); } }
+@keyframes gb-ring {
+  0%, 60%, 100% { stroke-width: 3; }
+  20% { stroke-width: 7; }
+}
+
+/* The summary sits on the patterns like a label on the test sheet. */
+.gicleeBranding .summary {
+  padding: clamp(1.1rem, 2.2vw, 2rem);
+  background: #fff;
+  box-shadow: 0 0 0 1px #0e0e0e1a;
+}
+
+.gicleeBranding .details {
+  --ink: #fff;
+  margin-inline: calc(var(--edge) * -1);
+  padding: clamp(1.6rem, 3vw, 2.6rem) var(--edge) clamp(2.5rem, 6vw, 5.5rem);
+  border-top: 0;
+  background: #5000b4;
+  color: var(--ink);
+}
+
+.gicleeBranding .details p { opacity: 0.92; }
+.gicleeBranding .details ul { opacity: 0.85; }
+
+/* ───── Giclée Club Vivian AI: the app's white and violet, Vivian's gradient,
+   sentences she cited lighting up behind the copy, the summary as her reply ───── */
+.gicleeVivian {
+  --ink: #0e0e0e;
+  --accent: #5000b4;
+  --rule: #0e0e0e33;
+  --vivian: linear-gradient(90deg, #5000b4 20%, #a53bd5 64%, #ed72bb 94%);
+  background: radial-gradient(ellipse 60% 70% at 100% 0, #f5eaff, transparent 70%), #fff;
+}
+
+.gicleeVivian .title em {
+  width: fit-content;
+  margin: -0.14em -0.1em -0.1em -0.03em;
+  padding: 0.14em 0.1em 0.1em 0.03em;
+  background: var(--vivian);
+  background-clip: text;
+  color: transparent;
+}
+
+/* The summary is Vivian's reply, as in the app. */
+.gicleeVivian .summary {
+  padding: clamp(1.1rem, 2.2vw, 2rem);
+  background: #f5eaff;
+}
+
+.gicleeVivian .summary::before {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: #5000b4;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  content: "Vivian";
+}
+
+.vvEvidence {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--top) + 4.6rem);
+  left: var(--edge);
+  display: grid;
+  justify-items: start;
+  gap: clamp(0.55rem, 1vw, 0.95rem);
+  width: min(58vw, 54rem);
+  color: #5000b4;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(0.7rem, 0.92vw, 0.88rem);
+  line-height: 1.4;
+  list-style: none;
+  mask-image: linear-gradient(180deg, #000 70%, transparent 98%);
+  pointer-events: none;
+}
+
+.vvEvidence li {
+  position: relative;
+  padding: 0.12rem 0.4rem;
+  opacity: 0.22;
+  animation: vv-text 20s ease calc(var(--i) * 2s) infinite both;
+}
+
+/* The highlight sweeps in under the cited sentence… */
+.vvEvidence li::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--vivian);
+  opacity: 0.22;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: vv-mark 20s var(--ease-out) calc(var(--i) * 2s) infinite both;
+  content: "";
+}
+
+/* …and its handle appears beside it. */
+.vvEvidence li::before {
+  position: absolute;
+  top: 0.12rem;
+  left: calc(100% + 0.5rem);
+  padding: 0 0.35rem;
+  background: #5000b4;
+  color: #fff;
+  opacity: 0;
+  white-space: nowrap;
+  animation: vv-ref 20s ease calc(var(--i) * 2s) infinite both;
+  content: attr(data-ref);
+}
+
+@keyframes vv-text {
+  0%, 100% { opacity: 0.22; }
+  3%, 11% { opacity: 0.9; }
+  15% { opacity: 0.22; }
+}
+
+@keyframes vv-mark {
+  0%, 100% { transform: scaleX(0); opacity: 0.16; }
+  4%, 11% { transform: scaleX(1); opacity: 0.16; }
+  15% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes vv-ref {
+  0%, 100% { opacity: 0; }
+  5%, 11% { opacity: 1; }
+  14% { opacity: 0; }
+}
+
 /* ───── NU Data: the brand's cream, periwinkle logotype and orange, the
    scalloped card, the dashboard's rising scatter and the AI star ───── */
 .nuData {
@@ -342,17 +519,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::before, .hero::after, .nuDot, .nuBlob, .nuStar, .awu .title em { animation: none; }
+  .hero::before, .hero::after, .nuDot, .nuBlob, .nuStar, .awu .title em,
+  .gbBar, .gbDash, .gbSun, .gbChain, .gbRing,
+  .vvEvidence li, .vvEvidence li::before, .vvEvidence li::after { animation: none; }
 }
 
 @media (forced-colors: active) {
-  .gicleeClub .title em { background: none; color: CanvasText; }
+  .gicleeClub .title em, .gicleeBranding .title em, .gicleeVivian .title em { background: none; color: CanvasText; }
 }
 
 @media (max-width: 800px) {
   .heroLead, .details { grid-template-columns: minmax(0, 1fr); }
   .title { font-size: clamp(3.65rem, 12.1vw, 7rem); }
-  .nuSignal { display: none; }
+  .nuSignal, .vvEvidence { display: none; }
+  .gbPatterns { top: auto; bottom: 30%; width: 70vw; opacity: 0.28; }
 }
 
 @media (max-width: 470px) {

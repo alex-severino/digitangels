@@ -72,7 +72,7 @@ export function WorkRail({ cards }: { cards: WorkCard[] }) {
                 <div
                   className={`dt-card-media relative aspect-[16/10] overflow-hidden bg-[#111]${
                     card.contain ? " is-contain" : ""
-                  }${card.naturalColor ? " is-color" : ""}`}
+                  }${card.naturalColor ? " is-color" : ""}${card.frame === "gicleeBars" ? " is-giclee-bars" : ""}`}
                 >
                   {card.motion === "dvor-pour" ? (
                     <DvorPour className="h-full w-full" />

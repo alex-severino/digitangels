@@ -85,7 +85,7 @@ function NextProject({ slug }: { slug: string }) {
   );
 }
 
-function StandardProjectContent({ project }: { project: Project }) {
+export function StandardProjectContent({ project }: { project: Project }) {
   const hasBlocks = Boolean(project.blocks && project.blocks.length > 0);
   const introRow = project.rows[0];
   const restRows = project.rows.slice(1);

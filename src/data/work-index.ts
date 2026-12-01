@@ -7,6 +7,8 @@ export type WorkCard = {
   tags: string[];
   contain?: boolean;
   naturalColor?: boolean;
+  /** Brand bars filling the frame above and below a wide thumbnail. */
+  frame?: "gicleeBars";
   /** Animated thumbnail rendered in place of `thumbnail` on the work rail. */
   motion?: "dvor-pour";
 };
@@ -30,7 +32,35 @@ export const ADVERTISING_INTRO =
 export const workCards: WorkCard[] = [
   {
     slug: "giclee-club",
-    title: "Giclée Club",
+    title: "Giclée Club: AI Preflight Engine",
+    thumbnail: {
+      type: "video",
+      src: "/projects/giclee-club/preflight.mp4",
+      poster: "/projects/giclee-club/preflight.lossless.webp",
+      alt: "The preflight engine’s numbered file checks, from file signature to print options, leading to the studio hand-off",
+    },
+    tags: ["agentic AI", "product design", "e-commerce"],
+    frame: "gicleeBars",
+    contain: true,
+    naturalColor: true,
+  },
+  {
+    slug: "giclee-club-vivian",
+    title: "Giclée Club: Vivian AI",
+    thumbnail: {
+      type: "image",
+      src: "/projects/giclee-club-vivian/cover.png",
+      alt: "Vivian’s case study header, with cited sentences lighting up behind the title",
+      width: 1440,
+      height: 900,
+    },
+    tags: ["agentic AI", "RAG", "iOS app"],
+    contain: true,
+    naturalColor: true,
+  },
+  {
+    slug: "giclee-club-branding",
+    title: "Giclée Club: Brand and Product",
     thumbnail: {
       type: "image",
       src: "/projects/giclee-club/current-site/hero-cover.png",
@@ -39,7 +69,7 @@ export const workCards: WorkCard[] = [
       width: 1440,
       height: 900,
     },
-    tags: ["brand identity", "product design", "agentic AI"],
+    tags: ["naming, branding", "PRODUCT BRANDING", "BRANDING IN UX"],
     contain: true,
     naturalColor: true,
   },

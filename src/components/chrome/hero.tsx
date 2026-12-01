@@ -16,7 +16,7 @@ export function Hero() {
         <div className="dt-vignette pointer-events-none absolute inset-0" />
 
         <div className="dt-hero-meta pointer-events-none absolute inset-x-4 top-[84px] flex justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60 md:inset-x-8 md:top-[104px] md:text-[11px]">
-          <span>design services for brand × digital product</span>
+          <span>Design services for digital product</span>
           <span className="hidden text-right md:block">Est. London</span>
         </div>
 

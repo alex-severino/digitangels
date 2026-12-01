@@ -1,21 +1,7 @@
+import Link from "next/link";
 import { BrandedProjectHero } from "@/components/project-hero";
-import { Media, ProjectGallery } from "@/components/project-media";
 import { GicleePreflightFilm } from "@/components/giclee-preflight-film";
-import {
-  HomepageScrollVisual,
-  LondonStudioVisual,
-  ResponsiveSiteVisual,
-  TabletSiteVisual,
-} from "@/components/giclee-site-visuals";
-import {
-  filePreparationVisuals,
-  gicleeClub,
-  identityVisuals,
-  printTest,
-  printVisuals,
-  serviceContactSheet,
-  serviceVisuals,
-} from "@/data/giclee-club";
+import { gicleeClub } from "@/data/giclee-club";
 import { gicleeHeroTheme } from "@/data/project-heroes";
 import styles from "./giclee-case-study.module.css";
 
@@ -85,42 +71,7 @@ export function GicleeCaseStudy() {
             </a>
           </div>
         </aside>
-      </section>
 
-      <section className={styles.identity}>
-        <div className={styles.lead}>
-          <h2>The print test became the identity</h2>
-          <p>
-            A test sheet makes the qualities of a print visible. We took its
-            gradients, registration marks and colour strips into the graphic
-            language, turning the accent on the é into a mark of its own. The
-            same colours and forms carry through the service, the studio and
-            the packaging.
-          </p>
-        </div>
-        <div className={styles.gallery}>
-          <figure className={styles.printTest}>
-            <Media item={printTest} />
-            <figcaption>The print test sheet behind the identity</figcaption>
-          </figure>
-          <ProjectGallery rows={identityVisuals} eagerFirstRow={false} />
-        </div>
-      </section>
-
-      <section className={styles.service}>
-        <div className={styles.lead}>
-          <h2>Make the next decision clear</h2>
-          <p>
-            Choosing a paper, sizing an image and preparing a file are all
-            decisions about the same print. The digital service brings them
-            together. Earlier layouts show how we organised specialist
-            advice around the questions artists bring to the studio.
-          </p>
-        </div>
-        <div className={`${styles.gallery} ${styles.serviceMedia}`}>
-          <ResponsiveSiteVisual />
-          <ProjectGallery rows={serviceVisuals} eagerFirstRow={false} />
-        </div>
         <div className={styles.serviceNote}>
           <h3>Give artists something they can act on</h3>
           <p>
@@ -131,34 +82,24 @@ export function GicleeCaseStudy() {
             printmaker the same information to start from.
           </p>
         </div>
-        <div className={`${styles.gallery} ${styles.serviceMedia}`}>
-          <ProjectGallery rows={filePreparationVisuals} eagerFirstRow={false} />
-          <TabletSiteVisual />
-          <LondonStudioVisual />
-          <Media item={serviceContactSheet} />
-          <HomepageScrollVisual />
-        </div>
       </section>
 
-      <section className={styles.studio}>
-        <div className={styles.lead}>
-          <h2>From screen to studio</h2>
-          <p>
-            The artist can arrive at the studio with a chosen size and a report
-            that explains what the file supports. The printmaker can start with
-            the decisions that need an eye. From the first file check to the
-            certificate and the wrapped print, it feels like one service.
-          </p>
-        </div>
-        <div className={styles.gallery}>
-          <ProjectGallery rows={printVisuals} eagerFirstRow={false} />
-        </div>
-        <div className={styles.closing}>
-          <a href="https://www.gicleeclub.com" className={styles.textLink}>
-            Visit the print house <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
+
+
+      <nav className={styles.related} aria-label="More Giclée Club case studies">
+        <p>More Giclée Club</p>
+        <Link href="/projects/giclee-club-branding">
+          <span>Brand and Product</span>
+          <small>The identity from the print test sheet, and the website</small>
+        </Link>
+        <Link href="/projects/giclee-club-vivian">
+          <span>Vivian AI</span>
+          <small>The app’s art guide that cites its sources</small>
+        </Link>
+        <a href="https://www.gicleeclub.com" className={styles.textLink}>
+          Visit the print house <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
     </article>
   );
 }

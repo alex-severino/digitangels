@@ -647,6 +647,15 @@ html[data-seen] .dt-preloader {
   background: #000;
 }
 
+/* Giclée Club's gradients fill the frame above and below a wide film.
+   At 16:10 a 3840 × 1750 film leaves 13.55% of the height for each bar. */
+.dt-card-media.is-giclee-bars {
+  background:
+    linear-gradient(90deg, #5000b4, #7241ff 30%, #cb8deb 62%, #ffb5e1) top / 100% 13.6% no-repeat,
+    linear-gradient(90deg, #ff5987, #ff8241 45%, #feac07) bottom / 100% 13.6% no-repeat,
+    #fff;
+}
+
 .dt-card-media.is-contain :is(img, video),
 .dt-card:hover .dt-card-media.is-contain :is(img, video) {
   object-fit: contain;

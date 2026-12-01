@@ -2,20 +2,23 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DvorCaseStudy } from "@/components/dvor-case-study";
+import { GicleeBrandingCaseStudy } from "@/components/giclee-branding-case-study";
 import { GicleeCaseStudy } from "@/components/giclee-case-study";
+import { GicleeVivianCaseStudy } from "@/components/giclee-vivian-case-study";
 import { ProjectPageView } from "@/components/project-page";
 import { StudioBetonikaCaseStudy } from "@/components/studio-betonika-case-study";
 import { getProject, projects } from "@/data/projects";
 
 const SLUG_ALIASES: Record<string, string> = {
   "alex-de-alma": "velvet-horizon",
-  "giclee-club-branding": "giclee-club",
   "giclee-club-ecommerce": "giclee-club",
 };
 
 const CASE_STUDIES: Partial<Record<string, ReactNode>> = {
   dvor: <DvorCaseStudy />,
   "giclee-club": <GicleeCaseStudy />,
+  "giclee-club-vivian": <GicleeVivianCaseStudy />,
+  "giclee-club-branding": <GicleeBrandingCaseStudy />,
   "studio-betonika": <StudioBetonikaCaseStudy />,
 };
 
