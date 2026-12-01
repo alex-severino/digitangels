@@ -686,7 +686,7 @@ html[data-seen] .dt-preloader {
   92%, 100% { opacity: 0; transform: translateX(80px); }
 }
 
-:is(.dt-vv-grow, .dt-vv-spin, .dt-vv-swatch) {
+:is(.dt-vv-grow, .dt-vv-spin) {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -732,19 +732,6 @@ html[data-seen] .dt-preloader {
   0% { fill-opacity: 0; }
   8%, 18% { fill-opacity: 1; }
   32%, 100% { fill-opacity: 0; }
-}
-
-.dt-vv-swatch {
-  animation: dt-vv-wave 3.2s ease-in-out infinite;
-}
-
-@keyframes dt-vv-wave {
-  0%, 36%, 100% { transform: none; }
-  18% { transform: translateY(-12px); }
-}
-
-@media (max-width: 639px) {
-  .dt-vv-labels { display: none; }
 }
 
 .dt-vv:not(.is-live) .dt-vv-loop {
