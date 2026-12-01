@@ -20,9 +20,9 @@ export function EducationBanner() {
       </p>
       <div className="absolute inset-x-4 bottom-6 z-10 flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between md:inset-x-10 md:bottom-10">
         <p className="text-[clamp(1.125rem,2.3vw,2.4rem)] leading-[1.12] font-semibold">
-          Design Education.
+          Design &amp; AI Education
           <br />
-          Expert Support.
+          Expert Support
         </p>
         <a
           href="https://designwise.digitangels.com"

@@ -401,9 +401,9 @@ export function Hero() {
               London — Worldwide
             </p>
             <p className="text-[19px] leading-[1.12] font-semibold md:text-[clamp(1.4rem,2.3vw,2.4rem)]">
-              FOR THE <em className="dw-hl not-italic">SMART.</em>
+              Design &amp; AI Education
               <br />
-              FOR THE <em className="dw-hl not-italic">INNOVATIVE.</em>
+              Expert Support
             </p>
           </div>
           <Badge />
