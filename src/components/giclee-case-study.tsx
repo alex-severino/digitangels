@@ -88,7 +88,7 @@ export function GicleeCaseStudy() {
 
       <nav className={styles.related} aria-label="More Giclée Club case studies">
         <p>More Giclée Club</p>
-        <Link href="/projects/giclee-club-branding">
+        <Link href="/projects/giclee-club">
           <span>Brand and Product</span>
           <small>The identity from the print test sheet, and the website</small>
         </Link>

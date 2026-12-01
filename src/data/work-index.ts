@@ -31,20 +31,6 @@ export const ADVERTISING_INTRO =
 
 export const workCards: WorkCard[] = [
   {
-    slug: "giclee-club",
-    title: "Giclée Club: AI Preflight Engine",
-    thumbnail: {
-      type: "video",
-      src: "/projects/giclee-club/preflight.mp4",
-      poster: "/projects/giclee-club/preflight.lossless.webp",
-      alt: "The preflight engine’s numbered file checks, from file signature to print options, leading to the studio hand-off",
-    },
-    tags: ["agentic AI", "product design", "e-commerce"],
-    frame: "gicleeBars",
-    contain: true,
-    naturalColor: true,
-  },
-  {
     slug: "giclee-club-vivian",
     title: "Giclée Club: Vivian AI",
     thumbnail: {
@@ -59,7 +45,21 @@ export const workCards: WorkCard[] = [
     naturalColor: true,
   },
   {
-    slug: "giclee-club-branding",
+    slug: "giclee-club-preflight",
+    title: "Giclée Club: AI Preflight Engine",
+    thumbnail: {
+      type: "video",
+      src: "/projects/giclee-club/preflight.mp4",
+      poster: "/projects/giclee-club/preflight.lossless.webp",
+      alt: "The preflight engine’s numbered file checks, from file signature to print options, leading to the studio hand-off",
+    },
+    tags: ["agentic AI", "product design", "e-commerce"],
+    frame: "gicleeBars",
+    contain: true,
+    naturalColor: true,
+  },
+  {
+    slug: "giclee-club",
     title: "Giclée Club: Brand and Product",
     thumbnail: {
       type: "image",

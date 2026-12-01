@@ -26,7 +26,7 @@ export const gicleeVivianTheme = {
 } satisfies ProjectHeroTheme;
 
 export const projectHeroes: Partial<Record<string, ProjectHeroTheme>> = {
-  "giclee-club-branding": {
+  "giclee-club": {
     look: "gicleeBranding",
     headline: { lead: "Made to", accent: "print" },
   },

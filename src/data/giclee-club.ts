@@ -1,9 +1,11 @@
 import type { MediaItem, MediaRow, Project } from "@/data/projects";
 
 /*
- * Giclée Club has three case studies: the AI Preflight Engine (bespoke page,
- * slug giclee-club), the Branding (gallery page) and Vivian AI (bespoke page,
- * see giclee-vivian.ts). Branding images appear only in the Branding study.
+ * Giclée Club has three case studies: Vivian AI (bespoke page,
+ * giclee-club-vivian, see giclee-vivian.ts), the AI Preflight Engine
+ * (bespoke page, giclee-club-preflight) and Brand and Product (gallery plus
+ * the website work, giclee-club). Branding images appear only in Brand and
+ * Product.
  */
 
 export const preflightFilm = {
@@ -33,7 +35,7 @@ export const serviceContactSheet: MediaItem = {
 };
 
 export const gicleeClub: Project = {
-  slug: "giclee-club",
+  slug: "giclee-club-preflight",
   folder: "giclee-club",
   title: "Giclée Club: AI Preflight Engine",
   description:
@@ -50,7 +52,7 @@ const branding = (file: string, alt?: string): MediaItem =>
     : { type: "image", src: `/projects/giclee_club_branding/${file}`, alt };
 
 export const gicleeClubBranding: Project = {
-  slug: "giclee-club-branding",
+  slug: "giclee-club",
   folder: "giclee_club_branding",
   title: "Giclée Club: Brand and Product",
   description:

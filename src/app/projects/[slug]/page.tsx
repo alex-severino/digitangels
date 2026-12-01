@@ -12,13 +12,14 @@ import { getProject, projects } from "@/data/projects";
 const SLUG_ALIASES: Record<string, string> = {
   "alex-de-alma": "velvet-horizon",
   "giclee-club-ecommerce": "giclee-club",
+  "giclee-club-branding": "giclee-club",
 };
 
 const CASE_STUDIES: Partial<Record<string, ReactNode>> = {
   dvor: <DvorCaseStudy />,
-  "giclee-club": <GicleeCaseStudy />,
+  "giclee-club-preflight": <GicleeCaseStudy />,
   "giclee-club-vivian": <GicleeVivianCaseStudy />,
-  "giclee-club-branding": <GicleeBrandingCaseStudy />,
+  "giclee-club": <GicleeBrandingCaseStudy />,
   "studio-betonika": <StudioBetonikaCaseStudy />,
 };
 

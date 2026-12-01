@@ -61,8 +61,8 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  gicleeClub,
   gicleeVivian,
+  gicleeClub,
   gicleeClubBranding,
   studioBetonika,
   dvor,
