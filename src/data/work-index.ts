@@ -35,6 +35,19 @@ export const ADVERTISING_INTRO =
 
 export const workCards: WorkCard[] = [
   {
+    slug: "giclee-club-app",
+    title: "Giclée Club: iOS App",
+    thumbnail: {
+      type: "image",
+      src: "/projects/giclee-club-app/cover.png",
+      alt: "Three screens from the Giclée Club app: the gallery, Water Lilies, and Vivian",
+      width: 1440,
+      height: 900,
+    },
+    tags: ["iOS app", "product design", "interaction design"],
+    naturalColor: true,
+  },
+  {
     slug: "giclee-club-vivian",
     title: "Giclée Club: Vivian AI",
     thumbnail: {
@@ -146,6 +159,7 @@ export const workCards: WorkCard[] = [
 ];
 
 const HIDDEN_PROJECTS = new Set([
+  "giclee-club-app",
   "crowdy-house",
   "hypernode",
   "velvet-horizon",

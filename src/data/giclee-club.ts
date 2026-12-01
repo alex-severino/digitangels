@@ -1,11 +1,11 @@
 import type { MediaItem, MediaRow, Project } from "@/data/projects";
 
 /*
- * Giclée Club has three case studies: Vivian AI (bespoke page,
- * giclee-club-vivian, see giclee-vivian.ts), the AI Preflight Engine
- * (bespoke page, giclee-club-preflight) and Brand and Product (gallery plus
- * the website work, giclee-club). Branding images appear only in Brand and
- * Product.
+ * Giclée Club has four case studies: the iOS app (giclee-club-app, see
+ * giclee-app.ts), Vivian AI (giclee-club-vivian, see giclee-vivian.ts), the
+ * AI Preflight Engine (giclee-club-preflight) and Brand and Product (gallery
+ * plus the website work, giclee-club). Branding images appear only in Brand
+ * and Product.
  */
 
 export const preflightFilm = {

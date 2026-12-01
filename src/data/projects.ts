@@ -1,3 +1,4 @@
+import { gicleeApp } from "@/data/giclee-app";
 import { gicleeClub, gicleeClubBranding } from "@/data/giclee-club";
 import { gicleeVivian } from "@/data/giclee-vivian";
 import { dvor, studioBetonika } from "@/data/studio-projects";
@@ -61,6 +62,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  gicleeApp,
   gicleeVivian,
   gicleeClub,
   gicleeClubBranding,
