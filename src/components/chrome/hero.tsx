@@ -22,10 +22,11 @@ export function Hero() {
 
         <h1 className="dt-hero-title pointer-events-none absolute inset-x-0 bottom-[14svh] px-4 font-semibold uppercase leading-[0.8] tracking-[-0.065em] mix-blend-difference md:bottom-[10svh] md:px-8">
           {/* Shrinks to the "Product, & AI" line so "Design" centres over it,
-              with its comma hung outside. Sized to clear the badge and the
-              top label on wide, short screens. */}
+              with its comma hung outside. Nudged 0.26em left so the comma's
+              tail drops into the word space before "&" rather than onto it.
+              Sized to clear the badge and the top label on wide, short screens. */}
           <span className="flex w-fit flex-col items-center whitespace-nowrap text-[12vw] md:text-[length:min(10.4vw,17svh)]">
-            <span className="relative block">
+            <span className="relative right-[0.26em] block">
               <Split text="Design" />
               <span className="absolute left-full top-0">
                 <Split text="," offset={6} />
