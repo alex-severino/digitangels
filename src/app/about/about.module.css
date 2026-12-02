@@ -107,25 +107,6 @@
   letter-spacing: -0.025em;
 }
 
-.profiles {
-  display: grid;
-  border-block: 1px solid #ffffff50;
-}
-
-.profiles a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.8rem 0;
-  color: #f3f3f3;
-  font-size: clamp(0.97rem, 1.25vw, 1.17rem);
-}
-
-.profiles a + a { border-top: 1px solid #ffffff50; }
-.profiles a span { color: #dedede; transition: transform 200ms ease; }
-.profiles a:hover span { transform: translateY(0.19rem); }
-
 .about a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
@@ -212,5 +193,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .signal::before { animation: none; }
-  .profiles a span { transition: none; }
 }

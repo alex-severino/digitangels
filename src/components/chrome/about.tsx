@@ -52,15 +52,26 @@ export function About() {
             Automation, bringing the depth and breadth of expertise to shape the
             right strategy for every business context.
           </p>
-          <a
-            href="https://angelinaseverino.com"
-            target="_blank"
-            rel="noreferrer"
-            data-cursor="Visit"
-            className="inline-flex min-h-[2.75rem] items-center gap-[0.65rem] font-mono text-[1.52rem] uppercase underline underline-offset-[0.25em] hover:text-[#dddddd]"
-          >
-            angelinaseverino.com <span aria-hidden>↗</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-x-[1.4rem] gap-y-[0.9rem]">
+            <a
+              href="https://angelinaseverino.com"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="Visit"
+              className="inline-flex min-h-[2.75rem] items-center gap-[0.65rem] font-mono text-[1.52rem] uppercase underline underline-offset-[0.25em] hover:text-[#dddddd]"
+            >
+              angelinaseverino.com <span aria-hidden>↗</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/angelina-severino/"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="Visit"
+              className="inline-flex min-h-[2.75rem] items-center gap-[0.65rem] font-mono text-[1.52rem] uppercase underline underline-offset-[0.25em] hover:text-[#dddddd]"
+            >
+              LinkedIn <span aria-hidden>↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </Scene>

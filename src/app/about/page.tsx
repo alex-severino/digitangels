@@ -27,14 +27,6 @@ export default function AboutPage() {
               Angelina Severino. We work across brand, digital product and AI,
               and take the work through to production on web and mobile.
             </p>
-            <nav className={styles.profiles} aria-label="On this page">
-              <a href="#angelina">
-                Angelina Severino <span aria-hidden="true">↓</span>
-              </a>
-              <a href="#alex">
-                Alex Severino <span aria-hidden="true">↓</span>
-              </a>
-            </nav>
           </div>
         </div>
       </header>
@@ -67,33 +59,34 @@ export default function AboutPage() {
 
           <div className="space-y-8 pt-4 text-[1.1rem] font-light leading-[1.5] text-[#f1f1f1] md:pt-[16vw] md:text-[1.35rem]">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em]">
-              Co-founder &amp; Product Advisor
+              Co-founder &amp; Product Builder
             </p>
             <p className="text-[clamp(1.6rem,2.6vw,2.6rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white">
-              Alex takes your product from <span className="dt-italic">0 to 1</span>,
-              owning the strategy and shipping the code himself.
+              Alex takes products from <span className="dt-italic">0 to 1</span>:
+              deciding what is worth building, then building it.
             </p>
             <p>
-              He helps you decide what’s worth building, then builds it. Alex
-              tests ideas with your users, defines the first release and writes
-              the production code: native iOS and Android apps in React Native
-              and Expo, and web apps and APIs on Vercel, each released with one
-              checked command. Because he owns the decisions and the code,
-              nothing gets lost between strategy and launch.
+              He works where strategy meets engineering. Alex helps you frame
+              the problem, test the riskiest assumptions early and define a
+              first release worth shipping. Then he designs and engineers it:
+              native iOS and Android apps in React Native and Expo, and web apps
+              and APIs on Vercel. Because the same person carries the decision
+              through to the code, nothing is lost in a handover, and he works
+              alongside your team so the capability stays when he leaves.
             </p>
             <p>
-              When a workflow needs AI, he builds agents and RAG systems you can
-              trust. Alex sets which tools an agent may use, writes checks for
-              its results and grounds every answer in your own documents, with
-              citations. You choose where it acts alone and where a person makes
-              the call.
+              When a workflow needs AI, he builds agents and retrieval systems a
+              business can trust. Each agent has clearly scoped tools, its
+              results are checked, and its answers cite your own documents. You
+              decide where it acts alone and where a person makes the call.
             </p>
             <p className="text-white/70">
-              He has taken products for businesses and consumers from idea to
-              launch in ad technology, games, fine-art printing, EV charging and
-              education, on web, mobile, PC and console. Along the way he has
-              managed technology partners and modelled what products cost to
-              run. He works in English, Dutch, Portuguese and Spanish.
+              He has taken consumer and business products from idea to launch in
+              ad technology, games, fine-art printing, EV charging and education,
+              across web, mobile, PC and console. Along the way he has managed
+              technology partners and modelled what products cost to run, so
+              every build is planned against its business case. He works in
+              English, Dutch, Portuguese and Spanish.
             </p>
             <div className={styles.actions}>
               <a className={styles.github} href="https://github.com/alex-severino">
