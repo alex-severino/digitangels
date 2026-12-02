@@ -51,6 +51,19 @@
   initial-value: 0;
 }
 
+/* The production section's release number, v{major}.{minor}. */
+@property --dt-major {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --dt-minor {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
 /* ───────────────────────── Type ───────────────────────── */
 
 /* Accent cut: PP Mori Semibold Italic. */

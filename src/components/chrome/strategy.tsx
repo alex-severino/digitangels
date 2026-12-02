@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
+import { usePointerTilt } from "@/components/chrome/fx";
 import { Scene } from "@/components/chrome/scene";
 import styles from "./strategy.module.css";
 
@@ -186,31 +187,6 @@ function Glyph({ kind }: { kind: GlyphKind }) {
       )}
     </svg>
   );
-}
-
-/** Feeds the pointer position into --mx / --my (-1 → 1) without a render. */
-function usePointerTilt(ref: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !window.matchMedia("(pointer: fine)").matches) return;
-
-    const onMove = (event: PointerEvent) => {
-      const box = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (((event.clientX - box.left) / box.width) * 2 - 1).toFixed(3));
-      el.style.setProperty("--my", (((event.clientY - box.top) / box.height) * 2 - 1).toFixed(3));
-    };
-    const onLeave = () => {
-      el.style.setProperty("--mx", "0");
-      el.style.setProperty("--my", "0");
-    };
-
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-    };
-  }, [ref]);
 }
 
 /** Act I: scattered pressures fall into one concentric strategy around a north star. */
