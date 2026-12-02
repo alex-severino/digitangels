@@ -44,6 +44,13 @@
   initial-value: 0px;
 }
 
+/* Rounds a 0–100 progress to an integer so CSS counters can print it. */
+@property --dt-pct {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
 /* ───────────────────────── Type ───────────────────────── */
 
 /* Accent cut: PP Mori Semibold Italic. */

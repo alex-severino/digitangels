@@ -4,6 +4,7 @@ import { HaloPortal } from "@/components/chrome/halo-portal";
 import { Hero } from "@/components/chrome/hero";
 import { Manifesto } from "@/components/chrome/manifesto";
 import { Production } from "@/components/chrome/production";
+import { Strategy } from "@/components/chrome/strategy";
 import { WorkRail } from "@/components/chrome/work-rail";
 import { EducationBanner } from "@/components/designwise/education-banner";
 import { selectedWorkCards } from "@/data/work-index";
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <HaloPortal />
       <Manifesto />
+      <Strategy />
       <Production />
       <Disciplines />
       <WorkRail cards={selectedWorkCards} />
