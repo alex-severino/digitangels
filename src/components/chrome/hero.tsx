@@ -21,17 +21,25 @@ export function Hero() {
         </div>
 
         <h1 className="dt-hero-title pointer-events-none absolute inset-x-0 bottom-[14svh] px-4 font-semibold uppercase leading-[0.8] tracking-[-0.065em] mix-blend-difference md:bottom-[10svh] md:px-8">
-          <span className="block whitespace-nowrap text-[14.5vw] md:text-[12.5vw]">
-            <Split text="Design" />
-          </span>
-          <span className="block whitespace-nowrap text-[14.5vw] md:text-[12.5vw]">
-            <Split text="Product & AI" offset={6} />
+          {/* Shrinks to the "Product, & AI" line so "Design" centres over it,
+              with its comma hung outside. Sized to clear the badge and the
+              top label on wide, short screens. */}
+          <span className="flex w-fit flex-col items-center whitespace-nowrap text-[12vw] md:text-[length:min(10.4vw,17svh)]">
+            <span className="relative block">
+              <Split text="Design" />
+              <span className="absolute left-full top-0">
+                <Split text="," offset={6} />
+              </span>
+            </span>
+            <span className="block">
+              <Split text="Product, & AI" offset={7} />
+            </span>
           </span>
           <span className="dt-italic block text-[12vw] normal-case leading-[0.86] tracking-[-0.04em] md:pl-[14vw] md:text-[11.4vw]">
-            <Split text="transformation" offset={16} />
+            <Split text="transformation" offset={18} />
           </span>
           <span className="flex items-end justify-between text-[17.5vw] md:text-[13.2vw]">
-            <Split text="advisory" offset={30} />
+            <Split text="advisory" offset={32} />
           </span>
         </h1>
 
