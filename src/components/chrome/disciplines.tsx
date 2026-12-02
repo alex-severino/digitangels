@@ -1,33 +1,25 @@
 import type { CSSProperties } from "react";
 import { Scene } from "@/components/chrome/scene";
 
-/** Design on every other face, product and AI taking turns between. */
+/** One product, in the order it gets made. */
 const DISCIPLINES = [
-  "Branding",
   "Product strategy",
-  "Digital",
-  "AI agents",
-  "Design systems",
-  "User testing",
-  "Accessibility",
-  "RAG & citations",
-  "Design org",
-  "Mobile apps",
-  "Design ops",
-  "AI automation",
   "UX research",
-  "Data & APIs",
-  "Design maturity",
-  "AI evaluation",
-  "Design integration",
+  "Branding",
+  "Design systems",
+  "Accessibility",
+  "Mobile apps",
+  "AI automation",
+  "User testing",
   "Deploy & scale",
+  "Design maturity",
 ] as const;
 
 /** A chrome type drum that turns one face per discipline as you scroll. */
 export function Disciplines() {
   return (
     <Scene
-      className="dt-drum-scene relative h-[480svh] bg-[#e9e9e6] text-black"
+      className="dt-drum-scene relative h-[300svh] bg-[#e9e9e6] text-black"
       style={{ "--count": DISCIPLINES.length } as CSSProperties}
     >
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
