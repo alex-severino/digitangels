@@ -12,7 +12,7 @@ const DISCIPLINES = [
   "AI automation",
   "User testing",
   "Deploy & scale",
-  "Design maturity",
+  "Design excellence",
 ] as const;
 
 /** A chrome type drum that turns one face per discipline as you scroll. */

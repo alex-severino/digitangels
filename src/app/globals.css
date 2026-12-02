@@ -547,6 +547,12 @@ html[data-seen] .dt-preloader {
   perspective: 1400px;
 }
 
+@media (max-width: 640px) {
+  .dt-drum-stage {
+    font-size: clamp(2rem, 8.2vw, 9.5rem);
+  }
+}
+
 .dt-drum {
   position: relative;
   width: 100%;
