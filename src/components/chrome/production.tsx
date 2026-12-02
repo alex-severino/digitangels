@@ -15,7 +15,7 @@ const SERVICES = [
     id: "ship",
     title: "Build it. Ship it.",
     description:
-      "Design, engineer and launch products that work with the data, APIs and systems you already use.",
+      "Design, engineer and launch web and mobile products that work with your data and APIs, from native iOS and Android apps in React Native and Expo to web apps deployed on Vercel.",
   },
   {
     id: "ai",

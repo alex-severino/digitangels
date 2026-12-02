@@ -25,7 +25,7 @@ export default function AboutPage() {
             <p>
               Digitangels is a London consultancy led by design director
               Angelina Severino. We work across brand, digital product and AI,
-              and take the work through to production.
+              and take the work through to production on web and mobile.
             </p>
             <nav className={styles.profiles} aria-label="On this page">
               <a href="#angelina">
@@ -76,25 +76,24 @@ export default function AboutPage() {
             <p>
               He helps you decide what’s worth building, then builds it. Alex
               tests ideas with your users, defines the first release and writes
-              the production code, connecting it to the data and APIs your
-              business already relies on. Because one person owns both the
-              product decisions and the code, nothing gets lost between
-              strategy and launch.
+              the production code: native iOS and Android apps in React Native
+              and Expo, and web apps and APIs on Vercel, each released with one
+              checked command. Because he owns the decisions and the code,
+              nothing gets lost between strategy and launch.
             </p>
             <p>
-              When a workflow needs AI, he designs and builds agents you can
-              trust. Alex decides which tools an agent may use, writes checks
-              for its results and makes it show the evidence behind every
-              recommendation. You choose where the agent can act on its own and
-              where a person makes the call.
+              When a workflow needs AI, he builds agents and RAG systems you can
+              trust. Alex sets which tools an agent may use, writes checks for
+              its results and grounds every answer in your own documents, with
+              citations. You choose where it acts alone and where a person makes
+              the call.
             </p>
             <p className="text-white/70">
-              He has taken products from first idea to launch in ad technology,
-              games, fine-art printing, EV charging and education, for both
-              businesses and consumers. Along the way he has managed technology
-              partners, modelled what a product costs to run and built for web,
-              PC and console. He works in English, Dutch, Portuguese and
-              Spanish.
+              He has taken products for businesses and consumers from idea to
+              launch in ad technology, games, fine-art printing, EV charging and
+              education, on web, mobile, PC and console. Along the way he has
+              managed technology partners and modelled what products cost to
+              run. He works in English, Dutch, Portuguese and Spanish.
             </p>
             <div className={styles.actions}>
               <a className={styles.github} href="https://github.com/alex-severino">

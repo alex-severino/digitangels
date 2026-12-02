@@ -12,7 +12,7 @@ const DISCIPLINES = [
   "Accessibility",
   "RAG & citations",
   "Design org",
-  "Build & ship",
+  "Mobile apps",
   "Design ops",
   "AI automation",
   "UX research",
@@ -20,7 +20,7 @@ const DISCIPLINES = [
   "Design maturity",
   "AI evaluation",
   "Design integration",
-  "Launch & scale",
+  "Deploy & scale",
 ] as const;
 
 /** A chrome type drum that turns one face per discipline as you scroll. */
