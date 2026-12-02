@@ -17,8 +17,7 @@ export function Contact() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black via-black/40 to-black" />
 
       <div className="relative z-10 px-4 pb-24 pt-28 md:px-8 md:pb-36 md:pt-40">
-        <div className="mb-10 flex justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-white/50 md:text-[11px]">
-          <span>(06) — Contact</span>
+        <div className="mb-10 flex justify-end font-mono text-[10px] uppercase tracking-[0.22em] text-white/50 md:text-[11px]">
           <span>London — Worldwide</span>
         </div>
 

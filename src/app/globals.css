@@ -499,12 +499,20 @@ html[data-seen] .dt-preloader {
   animation: dt-spin-hue 6s linear infinite;
 }
 
+/* The lines hold while the halo opens, then drift apart across the last
+   quarter of the pin. Mostly linear, so a continuous scroll carries them
+   off instead of snapping, and they clear as the next section arrives. */
+.dt-portal-line {
+  --exit: clamp(0, calc((var(--p) - 0.74) / 0.26), 1);
+  --ease: calc(var(--exit) * 0.82 + var(--exit) * var(--exit) * 0.18);
+}
+
 .dt-portal-line-a {
-  transform: translate3d(calc(var(--p) * -70vw), 0, 0);
+  transform: translate3d(calc(var(--ease) * -90vw), 0, 0);
 }
 
 .dt-portal-line-b {
-  transform: translate3d(calc(var(--p) * 70vw), 0, 0);
+  transform: translate3d(calc(var(--ease) * 112vw), 0, 0);
 }
 
 /* ───────────────────────── Manifesto ───────────────────────── */

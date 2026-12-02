@@ -56,10 +56,10 @@ export function HaloPortal() {
           <div className="dt-ring h-full w-full" />
         </div>
 
-        <p className="dt-portal-line dt-portal-line-a pointer-events-none absolute left-0 top-[18svh] whitespace-nowrap px-4 text-[13vw] font-semibold uppercase leading-[0.8] tracking-[-0.06em] mix-blend-difference md:px-8 md:text-[10vw]">
+        <p className="dt-portal-line dt-portal-line-a pointer-events-none absolute left-0 top-[18svh] whitespace-nowrap px-4 text-[9.4vw] font-semibold uppercase leading-[0.8] tracking-[-0.06em] mix-blend-difference md:px-8 md:text-[10vw]">
           We help with
         </p>
-        <p className="dt-portal-line dt-portal-line-b dt-italic pointer-events-none absolute bottom-[16svh] right-0 whitespace-nowrap px-4 text-right text-[13vw] leading-[0.86] tracking-[-0.04em] mix-blend-difference md:px-8 md:text-[10vw]">
+        <p className="dt-portal-line dt-portal-line-b dt-italic pointer-events-none absolute bottom-[16svh] right-0 whitespace-nowrap px-4 text-right text-[9.4vw] leading-[0.86] tracking-[-0.04em] mix-blend-difference md:px-8 md:text-[10vw]">
           the digital unknown
         </p>
 
