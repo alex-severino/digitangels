@@ -1,0 +1,60 @@
+// gicleeclub-app fe607b81e49f01af9c9f758a48345106d030a71d
+// experiments/vivian-agentic-orchestration-lab/FINAL_REPORT.md, held-out comparison.
+export const orchestrationStudy = {
+  records: 187,
+  reviewedQuestions: 32,
+  engineExecutions: 152,
+  heldOutQuestions: 8,
+  heldOutAnswerable: 7,
+} as const;
+
+export const orchestrationApproaches = [
+  {
+    label: "RAG",
+    title: "Standard RAG",
+    description: "Search all permitted collections once, then generate an answer from the returned evidence.",
+    strictPasses: 5,
+    recallAndCoveragePercent: 100,
+    falseAbstentions: 0,
+    latencyMs: [1576, 2683],
+    modelCalls: 1,
+    toolCalls: 1,
+    meanEngineUsd: 0.002039,
+  },
+  {
+    label: "Workflow",
+    title: "Deterministic workflow",
+    description: "Application rules route the question, split compound searches and call the calculator when the inputs are explicit.",
+    strictPasses: 5,
+    recallAndCoveragePercent: 100,
+    falseAbstentions: 1,
+    latencyMs: [1663, 1903],
+    modelCalls: 1,
+    toolCalls: 2.38,
+    meanEngineUsd: 0.002071,
+  },
+  {
+    label: "Agent",
+    title: "Model-driven agent",
+    description: "The model selects tools and queries, looks at the evidence returned, and decides whether to search again, answer, clarify or abstain.",
+    strictPasses: 5,
+    recallAndCoveragePercent: 100,
+    falseAbstentions: 0,
+    latencyMs: [3529, 5262],
+    modelCalls: 3,
+    toolCalls: 1.63,
+    meanEngineUsd: 0.004730,
+  },
+  {
+    label: "Hybrid",
+    title: "Hybrid",
+    description: "The model plans the research. Application rules check for an unspecified reference and for evidence gaps before accepting an answer.",
+    strictPasses: 5,
+    recallAndCoveragePercent: 71.4,
+    falseAbstentions: 2,
+    latencyMs: [2849, 4336],
+    modelCalls: 2.5,
+    toolCalls: 1.5,
+    meanEngineUsd: 0.003574,
+  },
+] as const;

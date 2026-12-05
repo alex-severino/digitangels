@@ -5,6 +5,7 @@ import { PhoneShot } from "@/components/giclee-app-phone";
 import { GicleePreflightSection } from "@/components/giclee-preflight-section";
 import { BrandedProjectHero } from "@/components/project-hero";
 import { VivianArchitecture, VivianRetrieval } from "@/components/vivian-architecture";
+import { VivianOrchestrationLab } from "@/components/vivian-orchestration-lab";
 import { VivianHumanReview, VivianRetrievalLab } from "@/components/vivian-retrieval-lab";
 import { VivianTraceReplay } from "@/components/vivian-trace-replay";
 import { appShots } from "@/data/giclee-app";
@@ -18,6 +19,7 @@ const sections = [
   { id: "preflight", label: "Preflight engine" },
   { id: "architecture", label: "Architecture" },
   { id: "retrieval-lab", label: "Retrieval Lab" },
+  { id: "orchestration-lab", label: "Orchestration Lab" },
   { id: "decisions", label: "Product decisions" },
 ];
 
@@ -246,6 +248,7 @@ export function GicleeVivianCaseStudy() {
       <VivianRetrievalLab />
       <VivianHumanReview />
       <VivianOrchestration />
+      <VivianOrchestrationLab />
       <VivianInteroperability />
 
       <section id="decisions" className={`${styles.section} ${styles.decisions}`} aria-labelledby="decisions-title">

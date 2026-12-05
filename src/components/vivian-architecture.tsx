@@ -14,7 +14,7 @@ export function VivianArchitecture() {
       </div>
 
       <figure className={styles.system}>
-        <figcaption className={styles.eyebrow}>Implemented product architecture</figcaption>
+        <figcaption className={styles.eyebrow}>Product architecture and evaluation</figcaption>
         <div className={styles.systemLanes}>
           <section className={styles.lane} aria-labelledby="vivian-lane">
             <h3 id="vivian-lane">Vivian <span>iOS app</span></h3>
@@ -60,6 +60,23 @@ export function VivianArchitecture() {
             rankings and abstention on a frozen copy of the studio index, outside the app’s request path.
           </p>
         </div>
+        <section className={`${styles.labPath} ${styles.lane}`} aria-labelledby="orchestration-lab-lane">
+          <h3 id="orchestration-lab-lane"><a href="#orchestration-lab">Agentic Orchestration Lab</a> <span>Isolated experiment</span></h3>
+          <ol className={`${styles.flow} ${styles.labFlow}`}>
+            <li>
+              <strong>Question and permissions</strong>
+              <p>The consumer sets which sources and tools are allowed. The lab runs one of four research approaches.</p>
+            </li>
+            <li>
+              <strong>Research within a budget</strong>
+              <p>Typed tools search the permitted passages or calculate from supplied inputs. Results update the evidence and its provenance. Iterative strategies can search again from that state.</p>
+            </li>
+            <li>
+              <strong>Cited answer and trace</strong>
+              <p>The engine checks citations and logs usage and stop reasons. Adapters format the response. Claim verification is optional and rubric scoring runs separately.</p>
+            </li>
+          </ol>
+        </section>
       </figure>
     </section>
   );
