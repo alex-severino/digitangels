@@ -673,7 +673,7 @@ html[data-seen] .dt-preloader {
   }
 }
 
-/* Vivian AI thumbnail: Giclée Club's brand sheet, with the V printed from its plates (vivian-converge.tsx). */
+/* Vivian's V inks in as its colour plates slide into register. */
 .dt-vv-plate {
   opacity: 0;
 }
@@ -721,36 +721,9 @@ html[data-seen] .dt-preloader {
   92%, 100% { opacity: 0; transform: translateX(80px); }
 }
 
-:is(.dt-vv-grow, .dt-vv-spin) {
+.dt-vv-spin {
   transform-box: fill-box;
   transform-origin: center;
-}
-
-.dt-vv-grow {
-  transform-origin: top;
-  animation: dt-vv-grow 5.6s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
-}
-
-@keyframes dt-vv-grow {
-  0% { transform: scaleY(0); }
-  18%, 80% { transform: scaleY(1); }
-  96%, 100% { transform: scaleY(0); }
-}
-
-.dt-vv-scroll {
-  animation: dt-vv-scroll 2s linear infinite;
-}
-
-.dt-vv-scroll.is-up {
-  animation-direction: reverse;
-}
-
-@keyframes dt-vv-scroll {
-  from { transform: translateY(calc(var(--period) * -1)); }
-  to { transform: none; }
-}
-
-.dt-vv-spin {
   animation: dt-vv-spin 18s linear infinite;
 }
 
@@ -758,59 +731,18 @@ html[data-seen] .dt-preloader {
   to { transform: rotate(360deg); }
 }
 
-.dt-vv-ring {
-  fill-opacity: 0;
-  animation: dt-vv-ring 3.2s ease infinite;
-}
-
-@keyframes dt-vv-ring {
-  0% { fill-opacity: 0; }
-  8%, 18% { fill-opacity: 1; }
-  32%, 100% { fill-opacity: 0; }
-}
-
-.dt-vv:not(.is-live) .dt-vv-loop {
+.dt-vv:not(.is-live) :is(.dt-vv-sheen, .dt-vv-slide, .dt-vv-spin) {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dt-vv-loop,
-  .dt-vv.is-in :is(.dt-vv-plate, .dt-vv-logo) {
-    animation: none;
-  }
+  .dt-vv-sheen, .dt-vv-slide, .dt-vv-spin,
+  .dt-vv.is-in :is(.dt-vv-plate, .dt-vv-logo) { animation: none; }
   .js .dt-vv-logo { opacity: 1; }
-  .dt-vv-ring:nth-child(odd) { fill-opacity: 1; }
 }
 
 .dt-card-media.is-color .dt-card-art {
   filter: none;
-}
-
-/* Giclée Club's gradients fill the frame above and below a wide film.
-   At 16:10 a 3840 × 1750 film leaves 13.54% of the height for each bar.
-   The bars overlap the film by 2px to hide its hairline edges and any subpixel gap. */
-.dt-card-media.is-giclee-bars {
-  background: #fff;
-}
-
-.dt-card-media.is-giclee-bars .dt-card-art::before,
-.dt-card-media.is-giclee-bars .dt-card-art::after {
-  position: absolute;
-  z-index: 1;
-  inset-inline: 0;
-  height: calc(13.54% + 2px);
-  pointer-events: none;
-  content: "";
-}
-
-.dt-card-media.is-giclee-bars .dt-card-art::before {
-  top: 0;
-  background: linear-gradient(90deg, #5000b4, #7241ff 30%, #cb8deb 62%, #ffb5e1);
-}
-
-.dt-card-media.is-giclee-bars .dt-card-art::after {
-  bottom: 0;
-  background: linear-gradient(90deg, #ff5987, #ff8241 45%, #feac07);
 }
 
 .dt-card-sheen {

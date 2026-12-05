@@ -1,11 +1,9 @@
 import type { MediaItem, MediaRow, Project } from "@/data/projects";
 
 /*
- * Giclée Club has four case studies: the iOS app (giclee-club-app, see
- * giclee-app.ts), Vivian AI (giclee-club-vivian, see giclee-vivian.ts), the
- * AI Preflight Engine (giclee-club-preflight) and Brand and Product (gallery
- * plus the website work, giclee-club). Branding images appear only in Brand
- * and Product.
+ * Brand and Product covers Giclée Club's identity and website. The iOS app
+ * and Vivian AI have their own case studies. Vivian includes the Preflight
+ * engine and the illustrated workflow below.
  */
 
 export const preflightFilm = {
@@ -32,18 +30,6 @@ export const serviceContactSheet: MediaItem = {
   type: "image",
   src: "/projects/giclee_club_ecommerce/12.png",
   alt: "Earlier studies for the layout and typography of the print service pages",
-};
-
-export const gicleeClub: Project = {
-  slug: "giclee-club-preflight",
-  folder: "giclee-club",
-  title: "Giclée Club: AI Preflight Engine",
-  description:
-    "An agentic AI product and the online print service for a London fine art print house. We designed the path from preparing an artwork file to the finished print.",
-  link: { label: "Visit the print house", href: "https://www.gicleeclub.com" },
-  roles: ["Product design", "Agentic AI engineering", "E-commerce"],
-  categories: ["PRODUCT DESIGN", "AGENTIC AI", "E-COMMERCE"],
-  rows: [],
 };
 
 const branding = (file: string, alt?: string): MediaItem =>

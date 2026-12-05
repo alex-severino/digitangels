@@ -1,3 +1,4 @@
+import { gicleeVivian } from "@/data/giclee-vivian";
 import type { MediaItem } from "@/data/projects";
 
 export type WorkCard = {
@@ -6,16 +7,16 @@ export type WorkCard = {
   thumbnail: MediaItem;
   tags: string[];
   naturalColor?: boolean;
-  /** Brand bars filling the frame above and below a wider film. */
-  frame?: "gicleeBars";
   /**
    * Background around a thumbnail that isn't 16:10, matched to its edges so it
    * is shown whole instead of cropped.
    */
   matte?: string;
   /** Animated thumbnail rendered in place of `thumbnail` on the work rail. */
-  motion?: "dvor-pour" | "vivian-converge";
+  motion?: "dvor-pour" | "vivian-thumbnail";
 };
+
+export const siteOrigin = "https://www.digitangels.com";
 
 export function projectHref(slug: string) {
   return slug === "digitangels" ? "/digitangels" : `/projects/${slug}`;
@@ -48,30 +49,17 @@ export const workCards: WorkCard[] = [
     naturalColor: true,
   },
   {
-    slug: "giclee-club-vivian",
-    title: "Giclée Club: Vivian AI",
+    slug: gicleeVivian.slug,
+    title: gicleeVivian.title,
     thumbnail: {
       type: "image",
       src: "/projects/giclee-club-vivian/cover.png",
-      alt: "Vivian’s case study header, with cited sentences lighting up behind the title",
+      alt: "Vivian AI with examples of the sentences it cites in answers about art and printing",
       width: 1440,
       height: 900,
     },
-    motion: "vivian-converge",
-    tags: ["agentic AI", "RAG", "iOS app"],
-    naturalColor: true,
-  },
-  {
-    slug: "giclee-club-preflight",
-    title: "Giclée Club: AI Preflight Engine",
-    thumbnail: {
-      type: "video",
-      src: "/projects/giclee-club/preflight.mp4",
-      poster: "/projects/giclee-club/preflight.lossless.webp",
-      alt: "The preflight engine’s numbered file checks, from file signature to print options, leading to the studio hand-off",
-    },
-    tags: ["agentic AI", "product design", "e-commerce"],
-    frame: "gicleeBars",
+    motion: "vivian-thumbnail",
+    tags: ["agentic AI", "print preflight", "retrieval evaluation"],
     naturalColor: true,
   },
   {

@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
         destination: "/digitangels",
         permanent: true,
       },
+      {
+        source: "/:section(projects|work)/giclee-club-preflight",
+        destination: "/projects/giclee-club-vivian#preflight",
+        permanent: true,
+      },
       { source: "/projects", destination: "/", permanent: true },
       { source: "/contact", destination: "/", permanent: true },
       { source: "/work", destination: "/", permanent: true },

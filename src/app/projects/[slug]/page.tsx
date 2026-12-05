@@ -4,11 +4,11 @@ import type { ReactNode } from "react";
 import { DvorCaseStudy } from "@/components/dvor-case-study";
 import { GicleeAppCaseStudy } from "@/components/giclee-app-case-study";
 import { GicleeBrandingCaseStudy } from "@/components/giclee-branding-case-study";
-import { GicleeCaseStudy } from "@/components/giclee-case-study";
 import { GicleeVivianCaseStudy } from "@/components/giclee-vivian-case-study";
 import { ProjectPageView } from "@/components/project-page";
 import { StudioBetonikaCaseStudy } from "@/components/studio-betonika-case-study";
 import { getProject, projects } from "@/data/projects";
+import { projectHref, siteOrigin } from "@/data/work-index";
 
 const SLUG_ALIASES: Record<string, string> = {
   "alex-de-alma": "velvet-horizon",
@@ -19,7 +19,6 @@ const SLUG_ALIASES: Record<string, string> = {
 const CASE_STUDIES: Partial<Record<string, ReactNode>> = {
   dvor: <DvorCaseStudy />,
   "giclee-club-app": <GicleeAppCaseStudy />,
-  "giclee-club-preflight": <GicleeCaseStudy />,
   "giclee-club-vivian": <GicleeVivianCaseStudy />,
   "giclee-club": <GicleeBrandingCaseStudy />,
   "studio-betonika": <StudioBetonikaCaseStudy />,
@@ -42,9 +41,27 @@ export async function generateMetadata({
   if (canonical) return {};
   const project = getProject(slug);
   if (!project) return { title: "Project" };
+  const url = new URL(projectHref(slug), siteOrigin).href;
+  if (slug === "giclee-club-vivian") {
+    const description = "How Digitangels designed Vivian AI for fine art printing, from Giclée Club’s local Preflight checker to cited answers and a human-reviewed retrieval benchmark.";
+    const image = {
+      url: new URL("/projects/giclee-club-vivian/social.png", siteOrigin).href,
+      width: 1200,
+      height: 630,
+      alt: "Giclée Club: Vivian AI. Ask first. Then print. The Preflight pixel scan runs across the background.",
+    };
+    return {
+      title: project.title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { type: "article", siteName: "Digitangels", title: project.title, description, url, images: [image] },
+      twitter: { card: "summary_large_image", title: project.title, description, images: [image] },
+    };
+  }
   return {
     title: project.title,
     description: project.description.slice(0, 160),
+    alternates: { canonical: url },
     ...(project.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

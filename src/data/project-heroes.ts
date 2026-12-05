@@ -1,7 +1,6 @@
 /** Project header looks drawn from each project's identity. */
 export type ProjectHeroLook =
   | "gicleeClub"
-  | "gicleeVivian"
   | "gicleeBranding"
   | "nuData" | "velvetHorizon" | "awu" | "crowdyhouse" | "hypernode";
 
@@ -13,16 +12,10 @@ export type ProjectHeroTheme = {
   note?: string;
 };
 
-export const gicleeHeroTheme = {
-  look: "gicleeClub",
-  headline: { lead: "From file", accent: "to fine art" },
-  sectionLink: { href: "#preflight", label: "Meet the preflight agent" },
-} satisfies ProjectHeroTheme;
-
 export const gicleeVivianTheme = {
-  look: "gicleeVivian",
-  headline: { lead: "Show your", accent: "sources" },
-  sectionLink: { href: "#replay", label: "Watch Vivian answer" },
+  look: "gicleeClub",
+  headline: { lead: "Ask first.", accent: "Then print." },
+  sectionLink: { href: "#experience", label: "See how it works" },
 } satisfies ProjectHeroTheme;
 
 export const projectHeroes: Partial<Record<string, ProjectHeroTheme>> = {

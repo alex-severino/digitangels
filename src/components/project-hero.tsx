@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { GicleeScan } from "@/components/giclee-scan";
-import { citedSentences } from "@/data/giclee-vivian";
 import type { ProjectHeroTheme } from "@/data/project-heroes";
 import type { Project } from "@/data/projects";
 import styles from "./project-hero.module.css";
@@ -82,19 +81,6 @@ function NuDataSignal() {
   );
 }
 
-/** Sentences Vivian cited, lighting up one at a time with the handle she used. */
-function VivianEvidence() {
-  return (
-    <ol className={styles.vvEvidence} aria-hidden="true">
-      {citedSentences.map(({ ref, text }, i) => (
-        <li key={text} data-ref={ref} style={{ "--i": i } as CSSProperties}>
-          {text}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export function BrandedProjectHero({ project, theme }: { project: Project; theme: ProjectHeroTheme }) {
   const [summary, rest] = splitDescription(project.description);
   const link = theme.sectionLink ?? project.link;
@@ -103,7 +89,6 @@ export function BrandedProjectHero({ project, theme }: { project: Project; theme
   return (
     <header className={`${styles.hero} ${styles[theme.look]}`}>
       {theme.look === "gicleeClub" ? <GicleeScan /> : null}
-      {theme.look === "gicleeVivian" ? <VivianEvidence /> : null}
       {theme.look === "nuData" ? <NuDataScallop /> : null}
       <div className={styles.kicker}>
         <h1>{project.title}</h1>

@@ -1,0 +1,120 @@
+.lab {
+  --chart-rule: #dbcfe6;
+  --chart-soft: #f8f3fb;
+  --chart-text: #493b51;
+  --chart-fill: #5924a6;
+  --chart-stripe: repeating-linear-gradient(135deg, #8052be 0 2px, #e5d4f6 2px 4px);
+  background: #f7effa;
+}
+
+.studySize {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 2.5vw, 2.5rem);
+}
+.studySize > div { padding-top: 0.9rem; border-top: 2px solid #5924a6; }
+.studySize dt {
+  font-size: clamp(2.4rem, 6vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+.studySize dd { margin-top: 0.45rem; color: var(--chart-text); line-height: 1.35; }
+
+.figure {
+  margin-top: clamp(2.1rem, 4.5vw, 4.4rem);
+  padding: clamp(1rem, 3.1vw, 3rem);
+  background: #fff;
+}
+.figure h3 {
+  max-width: 28ch;
+  margin-bottom: 0.55rem;
+  font-size: clamp(1.65rem, 3.5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.figure figcaption > p { max-width: 55rem; font-size: clamp(1rem, 1.43vw, 1.23rem); line-height: 1.5; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 1.45rem 0 1.2rem;
+  color: var(--chart-text);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  list-style: none;
+}
+.legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legend li > span { width: 1.2rem; height: 0.55rem; border: 1px solid var(--chart-fill); }
+.lab [data-series="0"] { background: var(--chart-stripe); }
+.lab [data-series="1"] { background: var(--chart-fill); }
+
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.45rem, 3vw, 3.1rem); }
+.chart {
+  --row-columns: minmax(7.2rem, 0.75fr) minmax(0, 1.4fr);
+  --row-gap: 0.9rem;
+  --value-width: 5.5ch;
+  min-width: 0;
+}
+.chart h4 { font-size: clamp(1.05rem, 1.8vw, 1.45rem); font-weight: 600; letter-spacing: -0.025em; }
+.chart > p { margin: 0.3rem 0 0.7rem; color: var(--chart-text); font-size: 0.88rem; line-height: 1.4; }
+.rows li {
+  display: grid;
+  grid-template-columns: var(--row-columns);
+  align-items: center;
+  column-gap: var(--row-gap);
+  min-height: 3.45rem;
+  padding-block: 0.4rem;
+  border-top: 1px solid var(--chart-rule);
+}
+.rows li:last-child { border-bottom: 1px solid var(--chart-rule); }
+.strategy { max-width: 16ch; font-size: 0.95rem; font-weight: 600; line-height: 1.2; }
+
+.bars dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--value-width);
+  align-items: center;
+  gap: 0.5rem;
+  font: 0.76rem/1.52 var(--font-geist-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.track {
+  height: 0.46rem;
+  background: var(--chart-soft);
+  border-inline: 1px solid var(--chart-rule);
+}
+.track > span { display: block; width: var(--bar-width); height: 100%; }
+.axis {
+  display: grid;
+  grid-template-columns: var(--row-columns);
+  column-gap: var(--row-gap);
+  margin-top: 0.35rem;
+  color: var(--chart-text);
+  font: 0.76rem/1.4 var(--font-geist-mono), monospace;
+}
+.axis > div { display: flex; grid-column: 2; justify-content: space-between; margin-inline-end: calc(var(--value-width) + 0.5rem); }
+
+.note { max-width: 62rem; margin-top: 1rem; color: var(--chart-text); font-size: 0.9rem; line-height: 1.5; }
+.rescore { width: 100%; max-width: 32rem; margin-top: 0.8rem; border-collapse: collapse; }
+.rescore caption { padding-block: 0.4rem; color: #584d60; font-size: 0.9rem; text-align: left; }
+.rescore th, .rescore td { border-bottom: 1px solid #ded1e5; padding: 0.45rem 0.4rem; font-size: 0.9rem; text-align: left; }
+.rescore td { font-family: var(--font-geist-mono), monospace; }
+.rescore th:last-child, .rescore td:last-child { background: #ede1f5; }
+
+@media (max-width: 900px) {
+  .panels { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 425px) {
+  .chart { --row-columns: minmax(6.2rem, 0.7fr) minmax(0, 1fr); --row-gap: 0.55rem; }
+  .strategy { font-size: 0.86rem; }
+  .studySize dd { font-size: 0.83rem; overflow-wrap: anywhere; }
+}
+
+@media (forced-colors: active) {
+  .lab [data-series="0"], .lab [data-series="1"] { forced-color-adjust: none; }
+}

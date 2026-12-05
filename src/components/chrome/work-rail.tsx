@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { DvorPour } from "@/components/dvor-pour";
 import { Media } from "@/components/project-media";
-import { VivianConverge } from "@/components/vivian-converge";
+import { VivianThumbnail } from "@/components/vivian-thumbnail";
 import { useScrollProgress } from "@/components/chrome/scene";
 import { projectHref, type WorkCard } from "@/data/work-index";
 
@@ -73,7 +73,7 @@ export function WorkRail({ cards }: { cards: WorkCard[] }) {
                 <div
                   className={`dt-card-media relative aspect-[16/10] overflow-hidden bg-[#111]${
                     card.naturalColor ? " is-color" : ""
-                  }${card.frame === "gicleeBars" ? " is-giclee-bars" : ""}`}
+                  }`}
                 >
                   <div
                     className="dt-card-art absolute inset-0"
@@ -81,13 +81,13 @@ export function WorkRail({ cards }: { cards: WorkCard[] }) {
                   >
                     {card.motion === "dvor-pour" ? (
                       <DvorPour className="h-full w-full" />
-                    ) : card.motion === "vivian-converge" ? (
-                      <VivianConverge className="h-full w-full" />
+                    ) : card.motion === "vivian-thumbnail" ? (
+                      <VivianThumbnail className="h-full w-full" />
                     ) : (
                       <Media
                         item={card.thumbnail}
                         priority={index < 2}
-                        className={`h-full w-full ${card.frame || card.matte ? "object-contain" : "object-cover"}`}
+                        className={`h-full w-full ${card.matte ? "object-contain" : "object-cover"}`}
                       />
                     )}
                   </div>

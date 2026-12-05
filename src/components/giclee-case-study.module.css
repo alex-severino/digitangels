@@ -8,7 +8,7 @@
   color: var(--ink);
 }
 
-.preflightFilm figcaption, .measurement p {
+.preflightFilm figcaption, .measurement p, .sectionLabel {
   font-family: var(--font-geist-mono), monospace;
   font-size: clamp(0.68rem, 0.9vw, 0.78rem);
   letter-spacing: 0.095em;
@@ -16,10 +16,13 @@
   text-transform: uppercase;
 }
 
-.lead p, .findingCopy p, .serviceNote p {
+.lead > p, .findingCopy p:not(.sectionLabel), .serviceNote p {
   font-size: clamp(1.05rem, 1.6vw, 1.5rem);
   line-height: 1.45;
 }
+
+.sectionLabel { margin-bottom: 0.75rem; }
+.findingCopy .sectionLabel { color: var(--lilac); }
 
 .textLink {
   display: inline-flex;
@@ -72,7 +75,7 @@
 .filmStart:hover .filmAction { background: var(--purple); }
 
 .engine, .service { padding: clamp(3.5rem, 8.5vw, 9rem) var(--gutter); }
-.engine { scroll-margin-top: 3rem; }
+.engine { scroll-margin-top: 4.5rem; }
 .service { background: #fdfaf5; }
 
 .lead {
@@ -141,7 +144,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.4fr);
   gap: clamp(1rem, 5vw, 6rem);
-  margin: clamp(2.75rem, 7vw, 6rem) 0;
+  margin-top: clamp(2.75rem, 7vw, 6rem);
   padding-top: clamp(1rem, 2.5vw, 2.5rem);
   border-top: 1px solid #1b102245;
 }
@@ -150,37 +153,11 @@
 .serviceNote p { max-width: 39rem; }
 .serviceMore { margin-top: clamp(0.6rem, 1.05vw, 1.25rem); }
 
-/* The other two Giclée Club case studies. */
-.related {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) repeat(2, minmax(0, 1fr)) auto;
-  align-items: end;
-  gap: clamp(1rem, 3vw, 3rem);
-  padding: clamp(2.5rem, 6vw, 5.5rem) var(--gutter);
-  background: #170f22;
-  color: #f9f3fc;
-}
-
-.related > p {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(0.68rem, 0.9vw, 0.78rem);
-  letter-spacing: 0.095em;
-  text-transform: uppercase;
-}
-
-.related a:not(.textLink) { display: grid; gap: 0.45rem; padding-top: 0.9rem; border-top: 1px solid #f9f3fc40; }
-.related a:not(.textLink) span { font-size: clamp(1.6rem, 3.2vw, 3.25rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1; transition: color 250ms ease; }
-.related a:not(.textLink):hover span { color: #ffb1e0; }
-.related small { font-size: clamp(0.9rem, 1.1vw, 1.05rem); opacity: 0.75; }
-.related a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.related .textLink { color: #ffb1e0; }
-
 @media (max-width: 700px) {
   .lead, .workflow, .finding, .serviceNote { grid-template-columns: minmax(0, 1fr); }
   .workflow { gap: 0.4rem; }
   .workflow li { padding-block: 0.8rem 1rem; }
   .serviceNote h3 { max-width: none; }
-  .related { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

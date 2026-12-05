@@ -228,11 +228,7 @@ export function GicleeAppCaseStudy() {
         <p>More Giclée Club</p>
         <Link href="/projects/giclee-club-vivian">
           <span>Vivian AI</span>
-          <small>The guide’s tools, sources and evaluation</small>
-        </Link>
-        <Link href="/projects/giclee-club-preflight">
-          <span>AI Preflight Engine</span>
-          <small>The agent that checks an artwork file before print</small>
+          <small>The guide, the print preflight engine and the evidence behind them</small>
         </Link>
         <Link href="/projects/giclee-club">
           <span>Brand and Product</span>

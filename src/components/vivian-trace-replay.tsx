@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { VivianStep, VivianTrace } from "@/data/giclee-vivian";
 import styles from "./giclee-vivian.module.css";
 
@@ -97,34 +97,33 @@ function Step({ step }: { step: VivianStep }) {
  */
 export function VivianTraceReplay({ traces }: { traces: VivianTrace[] }) {
   const [active, setActive] = useState(0);
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState<number | null>(null);
   const [run, setRun] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const [bare, setBare] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const trace = traces[active];
   const total = trace.steps.length + 1;
-  const done = shown >= total;
+  const animating = shown !== null && shown < total;
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    // With reduced motion the stylesheet shows every step at once.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer = 0;
-    let started = false;
+    let count = 0;
     const tick = () => {
-      setShown((count) => {
-        if (count + 1 < total) timer = window.setTimeout(tick, STEP_MS);
-        return count + 1;
-      });
+      count += 1;
+      setShown(count);
+      if (count < total) timer = window.setTimeout(tick, STEP_MS);
     };
     const io = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting && !started) {
-        started = true;
+      if (entry?.isIntersecting) {
+        io.disconnect();
+        setShown(0);
         timer = window.setTimeout(tick, 300);
       }
-    }, { threshold: 0.25 });
+    });
     io.observe(root);
     return () => {
       io.disconnect();
@@ -134,10 +133,24 @@ export function VivianTraceReplay({ traces }: { traces: VivianTrace[] }) {
 
   const choose = (index: number) => {
     setActive(index);
-    setShown(0);
+    setShown(null);
     setOpen(null);
     setBare(false);
     setRun((n) => n + 1);
+  };
+
+  const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const positions: Record<string, number | undefined> = {
+      ArrowLeft: (active - 1 + traces.length) % traces.length,
+      ArrowRight: (active + 1) % traces.length,
+      Home: 0,
+      End: traces.length - 1,
+    };
+    const index = positions[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
+    choose(index);
+    event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role=tab]")[index]?.focus();
   };
 
   const { end } = trace;
@@ -148,89 +161,97 @@ export function VivianTraceReplay({ traces }: { traces: VivianTrace[] }) {
   }));
 
   return (
-    <div ref={rootRef} className={styles.replay}>
-      <div className={styles.tabs} role="tablist" aria-label="Recorded questions">
-        {traces.map((t, index) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={index === active}
-            onClick={() => choose(index)}
-          >
-            {t.label}
-          </button>
-        ))}
+    <div ref={rootRef} className={styles.replay} data-animating={animating || undefined}>
+      <div className={styles.replayControls}>
+        <div className={styles.tabs} role="tablist" aria-label="Recorded questions">
+          {traces.map((t, index) => (
+            <button
+              key={t.id}
+              id={`vivian-tab-${t.id}`}
+              type="button"
+              role="tab"
+              aria-selected={index === active}
+              aria-controls="vivian-trace"
+              tabIndex={index === active ? 0 : -1}
+              onClick={() => choose(index)}
+              onKeyDown={handleTabKey}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
         <button type="button" className={styles.again} onClick={() => choose(active)}>
           Replay ↺
         </button>
       </div>
 
-      <p className={styles.question}>{trace.question}</p>
+      <div id="vivian-trace" role="tabpanel" aria-labelledby={`vivian-tab-${trace.id}`} tabIndex={0}>
+        <p className={styles.question}>{trace.question}</p>
 
-      <div className={styles.panes}>
-        <ol className={styles.steps} aria-label="What Vivian did">
-          {trace.steps.map((step, index) => (
-            <li key={`${run}-${index}`} className={`${styles.step} ${styles[step.kind]}`} data-shown={index < shown || undefined}>
-              <Step step={step} />
-            </li>
-          ))}
-        </ol>
+        <div className={styles.panes}>
+          <ol className={styles.steps} aria-label="What Vivian did">
+            {trace.steps.map((step, index) => (
+              <li key={`${run}-${index}`} className={`${styles.step} ${styles[step.kind]}`} data-shown={index < (shown ?? total) || undefined}>
+                <Step step={step} />
+              </li>
+            ))}
+          </ol>
 
-        <div className={styles.answer} data-shown={done || undefined} aria-live="polite">
-          <p className={styles.answerLabel}>Vivian</p>
-          {paragraphs.map((paragraph, p) => (
-            <Fragment key={p}>
-              <p>
-                {paragraph.text}{" "}
-                {paragraph.citations.length ? (
-                  paragraph.citations.map(({ n, title }) => (
-                    <button
-                      key={n}
-                      type="button"
-                      className={styles.cite}
-                      aria-expanded={open === n}
-                      aria-label={`Source ${n}: ${title}`}
-                      onClick={() => setOpen(open === n ? null : n)}
-                    >
-                      {n}
-                    </button>
-                  ))
-                ) : (
-                  <span className={styles.general}>general, no citation</span>
+          <div className={styles.answer}>
+            <p className={styles.answerLabel}>Vivian</p>
+            {paragraphs.map((paragraph, p) => (
+              <Fragment key={p}>
+                <p>
+                  {paragraph.text}{" "}
+                  {paragraph.citations.length ? (
+                    paragraph.citations.map(({ n, title }) => (
+                      <button
+                        key={n}
+                        type="button"
+                        className={styles.cite}
+                        aria-expanded={open === n}
+                        aria-label={`Source ${n}: ${title}`}
+                        onClick={() => setOpen(open === n ? null : n)}
+                      >
+                        {n}
+                      </button>
+                    ))
+                  ) : (
+                    <span className={styles.general}>general, no citation</span>
+                  )}
+                </p>
+                {paragraph.citations.map(({ n, title, excerpt }) =>
+                  open === n ? (
+                    <blockquote key={n} className={styles.excerpt}>
+                      <cite>{title}</cite>
+                      <p>{excerpt}</p>
+                    </blockquote>
+                  ) : null,
                 )}
-              </p>
-              {paragraph.citations.map(({ n, title, excerpt }) =>
-                open === n ? (
-                  <blockquote key={n} className={styles.excerpt}>
-                    <cite>{title}</cite>
-                    <p>{excerpt}</p>
-                  </blockquote>
-                ) : null,
-              )}
-            </Fragment>
-          ))}
+              </Fragment>
+            ))}
 
-          <dl className={styles.stats}>
-            <div><dt>Model calls</dt><dd>{end.modelCalls}</dd></div>
-            <div><dt>Tool calls</dt><dd>{end.toolCalls}</dd></div>
-            <div><dt>Repairs</dt><dd>{end.repairs}</dd></div>
-            <div><dt>Time</dt><dd>{(end.latencyMs / 1000).toFixed(1)} s</dd></div>
-            <div><dt>Tokens</dt><dd>{(end.inputTokens + end.outputTokens).toLocaleString("en-GB")}</dd></div>
-            <div><dt>Cost</dt><dd>${end.costUsd.toFixed(4)}</dd></div>
-          </dl>
+            <dl className={styles.stats}>
+              <div><dt>Model calls</dt><dd>{end.modelCalls}</dd></div>
+              <div><dt>Tool calls</dt><dd>{end.toolCalls}</dd></div>
+              <div><dt>Repairs</dt><dd>{end.repairs}</dd></div>
+              <div><dt>Time</dt><dd>{(end.latencyMs / 1000).toFixed(1)} s</dd></div>
+              <div><dt>Tokens</dt><dd>{(end.inputTokens + end.outputTokens).toLocaleString("en-GB")}</dd></div>
+              <div><dt>Cost</dt><dd>${end.costUsd.toFixed(4)}</dd></div>
+            </dl>
 
-          <button type="button" className={styles.bareToggle} aria-expanded={bare} onClick={() => setBare(!bare)}>
-            {bare ? "Hide" : "Show"} the same model without tools
-          </button>
-          {bare ? (
-            <div className={styles.bare}>
-              <p>{trace.withoutTools.answer}</p>
-              <p className={styles.verdict}>
-                {trace.withoutTools.passed ? "Passed the automated checks" : "Failed the automated checks"}
-              </p>
-            </div>
-          ) : null}
+            <button type="button" className={styles.bareToggle} aria-expanded={bare} onClick={() => setBare(!bare)}>
+              {bare ? "Hide" : "Show"} the same model without tools
+            </button>
+            {bare ? (
+              <div className={styles.bare}>
+                <p>{trace.withoutTools.answer}</p>
+                <p className={styles.verdict}>
+                  {trace.withoutTools.passed ? "Passed the automated checks" : "Failed the automated checks"}
+                </p>
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
     </div>
