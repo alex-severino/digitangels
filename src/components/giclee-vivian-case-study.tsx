@@ -239,6 +239,44 @@ export function GicleeVivianCaseStudy() {
             </p>
           </div>
         </div>
+
+        <figure className={styles.walkthrough}>
+          <figcaption>
+            <h3>Illustrative walkthrough</h3>
+            <p>One print request connects three experiments that ran separately.</p>
+          </figcaption>
+          <p className={styles.walkthroughRequest}>
+            “At 300 PPI, how large can I print a 4,800 × 6,000 pixel file, and what file format does the studio require?”
+          </p>
+          <ol className={styles.walkthroughSteps} role="list">
+            <li>
+              <h4>Orchestration</h4>
+              <p>Use a fixed route when the inputs are clear. Run the calculator and studio search in parallel.</p>
+            </li>
+            <li>
+              <h4>Retrieval</h4>
+              <p>Find the published format rule and any conditions. A wider search can recover evidence at the cost of noisier results.</p>
+            </li>
+            <li>
+              <h4>Answer</h4>
+              <p>Use the calculation for the size (16 × 20 inches) and cite the studio passage for the file format.</p>
+            </li>
+            <li>
+              <h4>Verification</h4>
+              <p>Check each claim against its own evidence. Dropping an unsupported sentence can also remove a supported fact.</p>
+            </li>
+          </ol>
+        </figure>
+        <ul className={styles.walkthroughLinks} role="list">
+          <li>
+            <a href="/projects/giclee-club-vivian/vivian-technical-maps.pdf" download>
+              Download the technical maps (PDF)
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/alex-severino/vivian-ai-research">View the research on GitHub</a>
+          </li>
+        </ul>
       </section>
 
       <VivianExperience />
