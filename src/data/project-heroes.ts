@@ -15,7 +15,7 @@ export type ProjectHeroTheme = {
 export const gicleeVivianTheme = {
   look: "gicleeClub",
   headline: { lead: "Ask first.", accent: "Then print." },
-  sectionLink: { href: "#experience", label: "See how it works" },
+  sectionLink: { href: "#experience", label: "See how she works" },
 } satisfies ProjectHeroTheme;
 
 export const projectHeroes: Partial<Record<string, ProjectHeroTheme>> = {

@@ -59,27 +59,27 @@ function paintPatterns(ctx: CanvasRenderingContext2D) {
   ctx.lineWidth = 1.15;
   for (let ring = 0; ring < 4; ring++) {
     ctx.beginPath();
-    ctx.ellipse(92, 22 + ring * 17, 5.6, 7.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(101, 22 + ring * 17, 5.6, 7.6, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
 
   ctx.fillStyle = "#14b674";
-  for (let y = 6; y < BOARD_H; y += 19) ctx.fillRect(105, y, 2.8, 11.5);
+  for (let y = 6; y < BOARD_H; y += 19) ctx.fillRect(113, y, 2.8, 11.5);
 
   ctx.strokeStyle = "#ff4f8b";
   ctx.lineWidth = 1.4;
   for (let y = 1; y < BOARD_H; y += 16.5) {
     ctx.beginPath();
-    ctx.moveTo(120, y);
-    ctx.lineTo(124, y + 8.25);
-    ctx.lineTo(120, y + 16.5);
-    ctx.lineTo(116, y + 8.25);
+    ctx.moveTo(126, y);
+    ctx.lineTo(130, y + 8.25);
+    ctx.lineTo(126, y + 16.5);
+    ctx.lineTo(122, y + 8.25);
     ctx.closePath();
     ctx.stroke();
   }
 
   ctx.fillStyle = "#fff8fd";
-  for (let y = 3; y < BOARD_H; y += 9.6) ctx.fillRect(134, y, 1.5, 6.4);
+  for (let y = 3; y < BOARD_H; y += 9.6) ctx.fillRect(139, y, 1.5, 6.4);
 }
 
 /** Box-filters a layer into one colour and coverage value per cell. */
