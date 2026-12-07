@@ -1,0 +1,123 @@
+.frame {
+  --meta-top: 84px;
+}
+
+.meta {
+  top: var(--meta-top);
+}
+
+@media (width >= 48rem) {
+  .frame {
+    --meta-top: 104px;
+  }
+}
+
+.headline,
+.phrases,
+.drum {
+  display: block;
+}
+
+.headline {
+  position: relative;
+  clip-path: inset(-0.04em -0.04em 0.065em);
+}
+
+.phrases {
+  white-space: nowrap;
+  perspective: 10em;
+  transform-origin: left center;
+}
+
+.drum {
+  position: relative;
+}
+
+.drum > span:not(:first-child) {
+  display: none;
+}
+
+.badge {
+  --badge-center: 14rem;
+  --badge-space-start: clamp(5.5rem, 13svh, 8rem);
+  --badge-limit: 10rem;
+  /* Scale the badge to the space above the desktop headline stack. */
+  --badge-size: clamp(
+    2rem,
+    calc(90svh - 2 * 13.2vw * 0.8 - 11.4vw * 0.86 - var(--badge-space-start) - 1.25rem),
+    var(--badge-limit)
+  );
+  /* Offset the SVG's empty margin to align the letterforms. */
+  top: calc(var(--meta-top) + 3px - var(--badge-size) * 0.06);
+  right: calc(var(--badge-center) - var(--badge-size) / 2);
+  width: var(--badge-size);
+}
+
+@media (width >= 64rem) {
+  .badge {
+    --badge-limit: 12rem;
+  }
+}
+
+@media (width >= 80rem) {
+  .badge {
+    --badge-center: 18rem;
+  }
+}
+
+/* Keep both phrases on one line at the same font size as Advisory. */
+@media (width < 48rem) {
+  .phrases {
+    transform: scaleX(0.74);
+  }
+}
+
+@media (48rem <= width < 52rem) {
+  .phrases {
+    transform: scaleX(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .phrases {
+    opacity: 0;
+  }
+
+  :global(html[data-ready]) .phrases {
+    animation: appear 600ms ease-out both;
+  }
+
+  :global(html[data-ready]) .drum {
+    --radius: 0.4em;
+    height: 0.8em;
+    transform-style: preserve-3d;
+    animation: roll 8s cubic-bezier(0.55, 0, 0.25, 1) infinite;
+  }
+
+  :global(html[data-ready]) .drum > span {
+    position: absolute;
+    display: block;
+    inset: 0;
+    backface-visibility: hidden;
+    transform: rotateX(var(--face, 0deg)) translateZ(var(--radius));
+  }
+
+  .drum > span:nth-child(2) {
+    --face: -90deg;
+  }
+
+  .drum > span:nth-child(3) {
+    --face: -180deg;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes roll {
+  0%, 42% { transform: translateZ(calc(-1 * var(--radius))) rotateX(0deg); }
+  50%, 92% { transform: translateZ(calc(-1 * var(--radius))) rotateX(90deg); }
+  100% { transform: translateZ(calc(-1 * var(--radius))) rotateX(180deg); }
+}
