@@ -91,7 +91,7 @@
     --radius: 0.4em;
     height: 0.8em;
     transform-style: preserve-3d;
-    animation: roll 8s cubic-bezier(0.55, 0, 0.25, 1) infinite;
+    animation: roll 3.2s cubic-bezier(0.55, 0, 0.25, 1) infinite;
   }
 
   :global(html[data-ready]) .drum > span {

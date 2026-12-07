@@ -39,9 +39,18 @@ function VivianExperience() {
       <div className={styles.appGallery}>
         <p className={styles.eyebrow}>Giclée Club iOS app</p>
         <div className={styles.screens}>
-          <PhoneShot shot={appShots.vivian} caption="Start with a question" />
-          <PhoneShot shot={appShots.reply} caption="Read the answer and its sources" />
-          <PhoneShot shot={appShots.lesson} caption="Ask about an artwork from the Academy" />
+          <PhoneShot
+            shot={{ ...appShots.vivian, src: "/projects/giclee-club-vivian/vivian-welcome.png" }}
+            caption="Start with a question"
+          />
+          <PhoneShot
+            shot={{ ...appShots.reply, src: "/projects/giclee-club-vivian/vivian-reply.png" }}
+            caption="Read the answer and its sources"
+          />
+          <PhoneShot
+            shot={{ ...appShots.lesson, src: "/projects/giclee-club-vivian/vivian-lesson.png" }}
+            caption="Ask about an artwork from the Academy"
+          />
         </div>
         <p className={styles.galleryNote}>
           The Academy can be browsed offline. Hosted Vivian replies use a tester access
