@@ -91,7 +91,7 @@
     --radius: 0.4em;
     height: 0.8em;
     transform-style: preserve-3d;
-    animation: roll 3.2s cubic-bezier(0.55, 0, 0.25, 1) infinite;
+    animation: roll 3.2s 600ms infinite backwards;
   }
 
   :global(html[data-ready]) .drum > span {
@@ -117,7 +117,27 @@
 }
 
 @keyframes roll {
-  0%, 42% { transform: translateZ(calc(-1 * var(--radius))) rotateX(0deg); }
-  50%, 92% { transform: translateZ(calc(-1 * var(--radius))) rotateX(90deg); }
-  100% { transform: translateZ(calc(-1 * var(--radius))) rotateX(180deg); }
+  0%, 8% {
+    transform: translateZ(calc(-1 * var(--radius))) rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.62, 0.04, 0.78, 0.75);
+  }
+
+  45% {
+    transform: translateZ(calc(-1 * var(--radius))) rotateX(93deg);
+    animation-timing-function: ease-out;
+  }
+
+  50%, 58% {
+    transform: translateZ(calc(-1 * var(--radius))) rotateX(90deg);
+    animation-timing-function: cubic-bezier(0.62, 0.04, 0.78, 0.75);
+  }
+
+  95% {
+    transform: translateZ(calc(-1 * var(--radius))) rotateX(183deg);
+    animation-timing-function: ease-out;
+  }
+
+  100% {
+    transform: translateZ(calc(-1 * var(--radius))) rotateX(180deg);
+  }
 }
