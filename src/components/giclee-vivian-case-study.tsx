@@ -8,7 +8,7 @@ import { VivianArchitecture, VivianRetrieval } from "@/components/vivian-archite
 import { VivianOrchestrationLab } from "@/components/vivian-orchestration-lab";
 import { VivianHumanReview, VivianRetrievalLab } from "@/components/vivian-retrieval-lab";
 import { VivianTraceReplay } from "@/components/vivian-trace-replay";
-import { appShots } from "@/data/giclee-app";
+import { appShots, magdalen } from "@/data/giclee-app";
 import { evaluationArms, evaluationCases, gicleeVivian, guardrails } from "@/data/giclee-vivian";
 import { gicleeVivianTheme } from "@/data/project-heroes";
 import { vivianTraces } from "@/data/vivian-traces";
@@ -48,9 +48,26 @@ function VivianExperience() {
             caption="Read the answer and its sources"
           />
           <PhoneShot
-            shot={{ ...appShots.lesson, src: "/projects/giclee-club-vivian/vivian-lesson.png" }}
+            shot={{
+              ...appShots.lesson,
+              src: "/projects/giclee-club-vivian/vivian-lesson.png",
+              alt: "Vivian’s art guide with suggested questions about the candle, the skull and chiaroscuro.",
+            }}
             caption="Ask about an artwork from the Academy"
-          />
+          >
+            <div className={styles.lessonContext}>
+              <div className={styles.lessonArtwork}>
+                <Image
+                  src={magdalen.src}
+                  width={magdalen.width}
+                  height={magdalen.height}
+                  alt="A woman rests her hands on a skull by a candle and mirror."
+                  unoptimized
+                />
+              </div>
+              <p className={styles.lessonTitle}>{magdalen.title}</p>
+            </div>
+          </PhoneShot>
         </div>
         <p className={styles.galleryNote}>
           The Academy can be browsed offline. Hosted Vivian replies use a tester access

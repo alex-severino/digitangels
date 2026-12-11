@@ -25,7 +25,7 @@ export function ContactForm() {
     "idle",
   );
   const [honeypot, setHoneypot] = useState("");
-  const loadedAt = useRef(Date.now());
+  const loadedAt = useRef<number | null>(null);
 
   useEffect(() => {
     loadedAt.current = Date.now();
@@ -33,6 +33,7 @@ export function ContactForm() {
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
+    const submittedAt = Date.now();
     setStatus("sending");
 
     try {
@@ -42,7 +43,7 @@ export function ContactForm() {
         body: JSON.stringify({
           ...form,
           _hp: honeypot,
-          _t: Date.now() - loadedAt.current,
+          _t: submittedAt - (loadedAt.current ?? submittedAt),
         }),
       });
       if (!res.ok) throw new Error("Failed");

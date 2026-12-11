@@ -70,11 +70,13 @@ export function Phone({
 export function PhoneShot({
   shot,
   caption,
+  children,
   className = "",
   eager = false,
 }: {
   shot: AppShot;
   caption?: ReactNode;
+  children?: ReactNode;
   className?: string;
   eager?: boolean;
 }) {
@@ -83,6 +85,7 @@ export function PhoneShot({
       <Phone top={shot.top} dark={shot.dark}>
         {/* eslint-disable-next-line @next/next/no-img-element -- original PNG bytes, no re-encoding */}
         <img src={shot.src} alt={shot.alt} width={402} height={874} loading={eager ? "eager" : "lazy"} decoding="async" />
+        {children}
       </Phone>
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>

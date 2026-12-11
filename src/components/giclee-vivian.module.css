@@ -138,6 +138,41 @@
 
 .screens figure { min-width: 0; }
 .screens figure figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+.lessonContext {
+  --lesson-inset: 4.75cqw;
+  /* Cover the old banner’s edge and end just above “Try asking” in the 874px screenshot. */
+  position: absolute;
+  inset: calc(100% * 129 / 874) 0 calc(100% * 379 / 874);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 6.15cqw;
+  background: #fff;
+}
+
+.lessonArtwork {
+  overflow: hidden;
+  margin-inline: var(--lesson-inset);
+  border-radius: 6.6cqw;
+  background: #1a100e;
+}
+.lessonArtwork img {
+  display: block;
+  width: 119%;
+  max-width: none;
+  height: 100%;
+  margin-inline: -9.5%;
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+.lessonTitle {
+  align-self: center;
+  padding-inline: var(--lesson-inset);
+  color: #0e0e0e;
+  font: 600 3.1cqw/1 var(--font-mori), sans-serif;
+  text-align: right;
+}
+
 .galleryNote { max-width: 38rem; margin: clamp(1.5rem, 4vw, 3rem) auto 0; color: var(--muted); text-align: center; }
 
 .painting {

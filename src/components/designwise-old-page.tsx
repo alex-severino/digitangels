@@ -495,9 +495,9 @@ function DesignwiseNav() {
 }
 
 export function DesignwiseOldPage() {
-  const missionBar = useInView(0.55);
-  const joinBar = useInView(0.6);
-  const reasonsBar = useInView(0.2);
+  const { ref: missionBarRef, shown: missionBarShown } = useInView(0.55);
+  const { ref: joinBarRef, shown: joinBarShown } = useInView(0.6);
+  const { ref: reasonsBarRef, shown: reasonsBarShown } = useInView(0.2);
 
   return (
     <main className="overflow-x-hidden bg-[#121713] text-[#cecece]">
@@ -605,14 +605,14 @@ export function DesignwiseOldPage() {
             and user experiences
           </h2>
         </Reveal>
-        <div ref={missionBar.ref} className="relative -mx-5 mt-12 h-9 md:-mx-16 md:mt-24 md:h-[86px]">
+        <div ref={missionBarRef} className="relative -mx-5 mt-12 h-9 md:-mx-16 md:mt-24 md:h-[86px]">
           <p className="relative z-10 flex h-full w-[42%] items-center px-4 text-[13px] leading-none font-semibold italic text-[#616a63] md:w-1/3 md:px-16 md:text-[clamp(1.6rem,2.8vw,2.5rem)] md:leading-normal">
             OUR MISSION
           </p>
           <div
             aria-hidden
             className={`absolute inset-y-0 right-0 w-2/3 rounded-tl-[50px] bg-[#9eaca2] md:rounded-tl-[100px] ${enterEase} ${
-              missionBar.shown ? "translate-x-0" : "translate-x-full"
+              missionBarShown ? "translate-x-0" : "translate-x-full"
             }`}
           />
         </div>
@@ -667,10 +667,10 @@ export function DesignwiseOldPage() {
           </div>
         </div>
 
-        <div ref={joinBar.ref} className="relative h-[43px] overflow-hidden md:h-[86px]">
+        <div ref={joinBarRef} className="relative h-[43px] overflow-hidden md:h-[86px]">
           <div
             className={`absolute inset-y-0 right-0 flex w-full items-center rounded-tl-[20px] bg-[#cff63a] px-5 md:w-max md:max-w-full md:rounded-tl-[64px] md:px-16 ${enterEase} ${
-              joinBar.shown ? "translate-x-0" : "translate-x-full"
+              joinBarShown ? "translate-x-0" : "translate-x-full"
             }`}
           >
             <p className="text-[12px] leading-tight font-semibold italic text-[#121713] md:whitespace-nowrap md:text-[clamp(0.95rem,2.5vw,2.5rem)]">
@@ -689,11 +689,11 @@ export function DesignwiseOldPage() {
             Most probably, you came here for
           </h2>
         </Reveal>
-        <div ref={reasonsBar.ref} className="relative -mx-5 mt-4 md:-mx-16">
+        <div ref={reasonsBarRef} className="relative -mx-5 mt-4 md:-mx-16">
           <div
             aria-hidden
             className={`pointer-events-none absolute inset-x-0 bottom-[0.08em] z-0 h-9 bg-[#9eaca2] md:h-[86px] ${enterEase} duration-[2000ms] md:duration-[1100ms] ${
-              reasonsBar.shown ? "translate-x-0" : "-translate-x-full"
+              reasonsBarShown ? "translate-x-0" : "-translate-x-full"
             }`}
           />
           <h2 className="relative z-10 px-5 text-[clamp(2.6rem,15vw,12.5rem)] font-semibold italic leading-[0.85] tracking-tight md:px-16 md:text-[clamp(4.5rem,14vw,12.5rem)]">
@@ -817,7 +817,7 @@ function DesignwiseForm() {
     "idle",
   );
   const [honeypot, setHoneypot] = useState("");
-  const loadedAt = useRef(Date.now());
+  const loadedAt = useRef<number | null>(null);
 
   useEffect(() => {
     loadedAt.current = Date.now();
@@ -825,6 +825,7 @@ function DesignwiseForm() {
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
+    const submittedAt = Date.now();
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -837,7 +838,7 @@ function DesignwiseForm() {
           inbox: "designwise",
           message: form.message,
           _hp: honeypot,
-          _t: Date.now() - loadedAt.current,
+          _t: submittedAt - (loadedAt.current ?? submittedAt),
         }),
       });
       if (!res.ok) throw new Error("Failed");
