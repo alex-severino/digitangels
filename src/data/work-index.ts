@@ -63,6 +63,19 @@ export const workCards: WorkCard[] = [
     naturalColor: true,
   },
   {
+    slug: "lovelace-brief",
+    title: "Lovelace Brief",
+    thumbnail: {
+      type: "image",
+      src: "/projects/lovelace-brief/cover.png",
+      alt: "The stacked Lovelace Brief wordmark beside three pink and black app screens",
+      width: 1600,
+      height: 1000,
+    },
+    tags: ["AI product", "mobile app", "brand identity"],
+    naturalColor: true,
+  },
+  {
     slug: "giclee-club",
     title: "Giclée Club: Brand and Product",
     thumbnail: {

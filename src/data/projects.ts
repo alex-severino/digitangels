@@ -64,6 +64,16 @@ export type Project = {
 export const projects: Project[] = [
   gicleeApp,
   gicleeVivian,
+  {
+    slug: "lovelace-brief",
+    folder: "lovelace-brief",
+    title: "Lovelace Brief",
+    description: "An AI and technology briefing for people deciding what to research, test, or build next.",
+    link: { label: "Visit Lovelace Brief", href: "https://artbritannia.com/lovelace-brief" },
+    roles: ["PRODUCT STRATEGY", "BRAND IDENTITY", "PRODUCT DESIGN"],
+    categories: ["AI PRODUCT DESIGN", "MOBILE APP", "BRAND IDENTITY"],
+    rows: [],
+  },
   gicleeClubBranding,
   studioBetonika,
   dvor,
