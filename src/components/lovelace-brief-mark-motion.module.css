@@ -1,0 +1,63 @@
+.panel {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  min-height: 240px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #fc9ed3;
+}
+
+.mark {
+  display: block;
+  width: min(54%, 570px);
+  height: auto;
+  overflow: visible;
+}
+
+.trace { opacity: 0; }
+
+.trace path {
+  fill: none;
+  stroke: #000;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@media (max-width: 600px) {
+  .mark { width: min(60%, 290px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel[data-in-view] .heart { animation: draw-heart 5s ease-in-out infinite; }
+  .panel[data-in-view] .lace { animation: draw-lace 5s ease-in-out infinite; }
+  .panel[data-in-view] .trace { animation: clear-trace 5s ease-out infinite; }
+  .panel[data-in-view] .logo { animation: reveal-logo 5s ease-out infinite; }
+}
+
+/* The final mark is fully visible from 2s to 5s. */
+@keyframes draw-heart {
+  0% { stroke-dashoffset: 1; }
+  24%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes draw-lace {
+  0%, 10% { stroke-dashoffset: 1; }
+  30%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes clear-trace {
+  0%, 30% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+
+@keyframes reveal-logo {
+  0%, 30% { opacity: 0; }
+  40%, 100% { opacity: 1; }
+}

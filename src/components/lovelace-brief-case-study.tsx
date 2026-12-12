@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { LovelaceBriefHero } from "./lovelace-brief-hero";
+import { LovelaceBriefMarkMotion } from "./lovelace-brief-mark-motion";
 import styles from "./lovelace-brief.module.css";
 
 const asset = "/projects/lovelace-brief";
@@ -86,6 +87,8 @@ export function LovelaceBriefCaseStudy() {
           <li><h3>Bring it to planning</h3><p>Save the article, pull it up in Archive, and use the weekly edition to check what else changed before choosing an experiment.</p></li>
         </ol>
       </section>
+
+      <LovelaceBriefMarkMotion />
 
       <section className={styles.system} aria-labelledby="underneath">
         <div>

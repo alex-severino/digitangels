@@ -25,7 +25,16 @@
   mask-image: linear-gradient(90deg, transparent 12%, #000 68%);
 }
 
-.copy { position: relative; z-index: 2; }
+.copy {
+  --display-size: clamp(5.2rem, 12vw, 13rem);
+  position: relative;
+  z-index: 2;
+}
+
+/* Align the smaller text with the ink of the big wordmark, not its glyph box. */
+.kicker, .tagline { padding-left: calc(var(--display-size) * var(--bearing)); }
+.kicker { --bearing: .042; }
+.tagline { --bearing: .036; }
 
 .kicker {
   margin: 0 0 24px;
@@ -37,7 +46,7 @@
 .hero h1 {
   margin: 0;
   font-family: system-ui, sans-serif;
-  font-size: clamp(5.2rem, 12vw, 13rem);
+  font-size: var(--display-size);
   font-weight: 900;
   letter-spacing: -.086em;
   line-height: .81;
@@ -74,6 +83,6 @@
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 54px 34px; }
-  .hero h1 { font-size: clamp(5rem, 23vw, 10rem); }
+  .copy { --display-size: clamp(5rem, 23vw, 10rem); }
   .phones { width: min(100%, 470px); margin: 30px auto 0; }
 }
