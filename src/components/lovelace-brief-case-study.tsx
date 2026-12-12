@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LovelaceBriefHero } from "./lovelace-brief-hero";
 import styles from "./lovelace-brief.module.css";
 
 const asset = "/projects/lovelace-brief";
@@ -32,25 +33,7 @@ const screens = [
 export function LovelaceBriefCaseStudy() {
   return (
     <article className={styles.caseStudy}>
-      <header className={styles.hero}>
-        <div className={styles.heroText}>
-          <p className={styles.kicker}>AI news &amp; research</p>
-          <h1 aria-label="Lovelace Brief">
-            <span>love</span><span>lace</span><span>brief</span>
-          </h1>
-          <p className={styles.tagline}>Track everything.<br />Read what matters.</p>
-          <a className={styles.cta} href="https://artbritannia.com/lovelace-brief">
-            Visit Lovelace Brief <span aria-hidden>↗</span>
-          </a>
-        </div>
-        <div className={styles.heroArt}>
-          <Image className={styles.heart} src={`${asset}/mark.svg`} width={869} height={764} alt="" unoptimized />
-          <Image className={styles.phoneBack} src={`${asset}/briefing.png`} width={1206} height={2622}
-            sizes="(max-width: 760px) 36vw, 23vw" alt="Weekly Briefing in the Lovelace Brief iOS app" unoptimized />
-          <Image className={styles.phoneFront} src={`${asset}/today.png`} width={1206} height={2622}
-            sizes="(max-width: 760px) 45vw, 25vw" alt="Today in AI in the Lovelace Brief iOS app" unoptimized />
-        </div>
-      </header>
+      <LovelaceBriefHero assets={asset} />
 
       <section className={styles.intro} aria-labelledby="use-case">
         <div>
@@ -61,11 +44,12 @@ export function LovelaceBriefCaseStudy() {
           <p>A product team sees a new agent framework, a model pricing update, and a paper in the same week. Each could matter for a different reason. The team needs the original evidence, the practical implication, and a way to keep the story for its next planning session.</p>
           <p>Lovelace Brief brings those steps together. Start on Today, read the short interpretation, open the source, and save what’s worth discussing. The weekly edition puts the individual developments back in context.</p>
           <p className={styles.platforms}><span>iOS in TestFlight</span><span>Android planned</span></p>
+          <a className={styles.cta} href="https://artbritannia.com/lovelace-brief">Visit Lovelace Brief <span aria-hidden>↗</span></a>
         </div>
       </section>
 
       <section className={styles.gallery} aria-labelledby="reading">
-        <h2 id="reading">Four ways into the brief.</h2>
+        <h2 id="reading">From today’s news to your archive.</h2>
         <div className={styles.galleryGrid}>
           {screens.map((screen) => (
             <figure key={screen.file}>
@@ -77,17 +61,30 @@ export function LovelaceBriefCaseStudy() {
             </figure>
           ))}
         </div>
-        <p className={styles.caption}>Native iOS screens with sample editorial content.</p>
+        <p className={styles.caption}>iPhone screens with sample stories and the owner’s alerts control.</p>
       </section>
 
       <section className={styles.editorial} aria-labelledby="editorial-design">
         <div className={styles.editorialCopy}>
           <p className={styles.kicker}>The identity</p>
           <h2 id="editorial-design">A bright cover. A quiet reading room.</h2>
-          <p>The angular heart, technical grid, and stacked wordmark give the briefing a recognisable cover. The story pages move to warm white, with editorial headlines and clearly labelled sources so the original reporting stays close at hand.</p>
+          <p>The stacked wordmark and pink grid carry the identity on the cover. Inside the app, the left-aligned lovelacebrief wordmark gives each screen a consistent starting point. Individual stories use warm-white cards, serif headlines, and a direct link to the source.</p>
         </div>
         <Image src={`${asset}/ipad-archive.png`} width={2064} height={2752}
           sizes="(max-width: 760px) 91vw, 46vw" alt="Lovelace Brief on iPad showing the searchable Archive beside the navigation rail" unoptimized />
+      </section>
+
+      <section className={styles.workflow} aria-labelledby="example">
+        <div className={styles.workflowIntro}>
+          <p className={styles.kicker}>A product team’s reading workflow</p>
+          <h2 id="example">From an agent release to a test plan</h2>
+          <p>A guide to agent workflows is easy to bookmark and forget. The brief gives a product team enough context to decide whether it warrants a closer look.</p>
+        </div>
+        <ol className={styles.steps}>
+          <li><h3>Find the signal</h3><p>Today surfaces the guide with the source and a short explanation of why it matters. Open the original to see which patterns the authors actually tested.</p></li>
+          <li><h3>Decide when to act</h3><p>Use Strategic Horizon to distinguish methods the team can try this sprint from ideas that still need more evidence.</p></li>
+          <li><h3>Bring it to planning</h3><p>Save the article, pull it up in Archive, and use the weekly edition to check what else changed before choosing an experiment.</p></li>
+        </ol>
       </section>
 
       <section className={styles.system} aria-labelledby="underneath">
