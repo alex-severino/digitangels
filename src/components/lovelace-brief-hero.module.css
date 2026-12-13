@@ -62,8 +62,46 @@
   line-height: 1.15;
 }
 
+/* The app icon on a home screen of outlined "ghost" apps, snapped to the
+   61px background grid: icons span two cells with a one-cell gutter. */
+.homeScreen {
+  --cell: 61px;
+  --icon: calc(var(--cell) * 2 - 1px);
+  --icon-left: round(nearest, calc(41.8vw - 60px), var(--cell));
+  --icon-bottom: round(nearest, calc(53% - 60px), var(--cell));
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ghosts {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--icon-left);
+  bottom: var(--icon-bottom);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='183' height='183'%3E%3Crect x='1' y='63' width='119' height='119' rx='26' fill='none' stroke='%2317161c' stroke-width='2'/%3E%3C/svg%3E") 0 100% / 183px 183px;
+  /* Fade away from the icon, and out before the top edge where site headers sit. */
+  mask-image:
+    radial-gradient(circle at 60px calc(100% - 60px), rgb(0 0 0 / 60%), transparent 770px),
+    linear-gradient(transparent 60px, #000 220px);
+  mask-composite: intersect;
+}
+
+.appIcon {
+  position: absolute;
+  left: var(--icon-left);
+  bottom: var(--icon-bottom);
+  width: var(--icon);
+  height: var(--icon);
+  border-radius: 27px;
+  box-shadow: 0 10px 26px #7c365b40, 0 2px 6px #7c365b26;
+}
+
 .phones {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 100%;
@@ -85,4 +123,5 @@
   .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 54px 34px; }
   .copy { --display-size: clamp(5rem, 23vw, 10rem); }
   .phones { width: min(100%, 470px); margin: 30px auto 0; }
+  .homeScreen { display: none; }
 }

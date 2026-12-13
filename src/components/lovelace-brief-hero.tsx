@@ -11,6 +11,10 @@ export function LovelaceBriefHero({ assets }: { assets: string }) {
         </h1>
         <p className={styles.tagline}>Track everything.<br />Read what matters.</p>
       </div>
+      <div className={styles.homeScreen} aria-hidden="true">
+        <div className={styles.ghosts} />
+        <Image className={styles.appIcon} src={`${assets}/icon.png`} width={1024} height={1024} alt="" unoptimized />
+      </div>
       <div className={styles.phones}>
         <Image className={styles.back} src={`${assets}/briefing.png`} width={1206} height={2622}
           alt="Weekly Briefing on iPhone" unoptimized />

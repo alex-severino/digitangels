@@ -50,7 +50,7 @@ export async function generateMetadata({
       url: new URL("/projects/lovelace-brief/social.png", siteOrigin).href,
       width: 1200,
       height: 630,
-      alt: "Lovelace Brief. Read what matters. Pink and black editorial artwork with two app screens.",
+      alt: "Lovelace Brief. Read what matters. Pink and black editorial artwork with the app icon and two app screens.",
     };
     return {
       title: project.title,
