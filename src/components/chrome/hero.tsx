@@ -19,7 +19,7 @@ export function Hero() {
         <div className="dt-vignette pointer-events-none absolute inset-0" />
 
         <div className={`dt-hero-meta pointer-events-none absolute inset-x-4 flex justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60 md:inset-x-8 md:text-[11px] ${styles.meta}`}>
-          <span>Design centric product excellence</span>
+          <span>Design-centric product excellence</span>
           <span className="hidden text-right md:block">Est. London</span>
         </div>
 
