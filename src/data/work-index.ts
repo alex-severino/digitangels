@@ -77,6 +77,19 @@ export const workCards: WorkCard[] = [
     naturalColor: true,
   },
   {
+    slug: "lovelace-brief",
+    title: "Lovelace Brief",
+    thumbnail: {
+      type: "image",
+      src: "/projects/lovelace-brief/cover.png",
+      alt: "The Lovelace Brief cover with the app icon on a grid of outlined apps, and Today and Weekly Briefing on iPhone",
+      width: 1600,
+      height: 1000,
+    },
+    tags: ["AI product", "mobile app", "brand identity"],
+    naturalColor: true,
+  },
+  {
     slug: "art-workers-united",
     title: "Arts Workers United",
     thumbnail: { type: "video", src: "/work/thumbnails/art-workers-united.mp4" },

@@ -5,6 +5,7 @@ import { DvorCaseStudy } from "@/components/dvor-case-study";
 import { GicleeAppCaseStudy } from "@/components/giclee-app-case-study";
 import { GicleeBrandingCaseStudy } from "@/components/giclee-branding-case-study";
 import { GicleeVivianCaseStudy } from "@/components/giclee-vivian-case-study";
+import { LovelaceBriefCaseStudy } from "@/components/lovelace-brief-case-study";
 import { ProjectPageView } from "@/components/project-page";
 import { StudioBetonikaCaseStudy } from "@/components/studio-betonika-case-study";
 import { getProject, projects } from "@/data/projects";
@@ -18,6 +19,7 @@ const SLUG_ALIASES: Record<string, string> = {
 
 const CASE_STUDIES: Partial<Record<string, ReactNode>> = {
   dvor: <DvorCaseStudy />,
+  "lovelace-brief": <LovelaceBriefCaseStudy />,
   "giclee-club-app": <GicleeAppCaseStudy />,
   "giclee-club-vivian": <GicleeVivianCaseStudy />,
   "giclee-club": <GicleeBrandingCaseStudy />,
@@ -42,6 +44,22 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return { title: "Project" };
   const url = new URL(projectHref(slug), siteOrigin).href;
+  if (slug === "lovelace-brief") {
+    const description = project.description;
+    const image = {
+      url: new URL("/projects/lovelace-brief/social.png", siteOrigin).href,
+      width: 1200,
+      height: 630,
+      alt: "Lovelace Brief. Read what matters. Pink and black editorial artwork with the app icon and two app screens.",
+    };
+    return {
+      title: project.title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { type: "article", siteName: "Digitangels", title: project.title, description, url, images: [image] },
+      twitter: { card: "summary_large_image", title: project.title, description, images: [image] },
+    };
+  }
   if (slug === "giclee-club-vivian") {
     const description = "How Digitangels designed Vivian AI for fine art printing, from Giclée Club’s local Preflight checker to cited answers and a human-reviewed retrieval benchmark.";
     const image = {
