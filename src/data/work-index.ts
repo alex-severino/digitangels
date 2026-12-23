@@ -14,6 +14,8 @@ export type WorkCard = {
   matte?: string;
   /** Animated thumbnail rendered in place of `thumbnail` on the work rail. */
   motion?: "dvor-pour" | "vivian-thumbnail";
+  /** Break the title after its first colon: client, then products. */
+  titleBreak?: boolean;
 };
 
 export const siteOrigin = "https://www.digitangels.com";
@@ -59,6 +61,7 @@ export const workCards: WorkCard[] = [
       height: 900,
     },
     motion: "vivian-thumbnail",
+    titleBreak: true,
     tags: ["agentic AI", "print preflight", "MCP"],
     naturalColor: true,
   },

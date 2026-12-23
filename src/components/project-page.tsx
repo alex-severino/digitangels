@@ -6,6 +6,7 @@ import { Split } from "@/components/chrome/split";
 import { BrandedProjectHero } from "@/components/project-hero";
 import { projectHeroes } from "@/data/project-heroes";
 import { projectHref, selectedWorkCards } from "@/data/work-index";
+import { ProjectTitle } from "@/components/project-title";
 
 function nextProject(slug: string) {
   const index = selectedWorkCards.findIndex((card) => card.slug === slug);
@@ -72,12 +73,12 @@ function NextProject({ slug }: { slug: string }) {
       </p>
       <p className="dt-next-title overflow-visible text-[clamp(3rem,11vw,12rem)] font-semibold uppercase leading-none tracking-[-0.035em]">
         <span className="dt-swap">
-          <span className="block">{next.title}</span>
+          <span className="block"><ProjectTitle title={next.title} split={next.titleBreak} /></span>
           <span
             className="dt-italic dt-chrome-text inline-block px-[0.18em] py-[0.2em] leading-[1.2] normal-case"
             aria-hidden
           >
-            {next.title}
+            <ProjectTitle title={next.title} split={next.titleBreak} />
           </span>
         </span>
       </p>

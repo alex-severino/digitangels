@@ -3,6 +3,7 @@ import { GicleeScan } from "@/components/giclee-scan";
 import type { ProjectHeroTheme } from "@/data/project-heroes";
 import type { Project } from "@/data/projects";
 import styles from "./project-hero.module.css";
+import { ProjectTitle } from "@/components/project-title";
 
 /** The first sentence leads the header; the rest of the description follows below. */
 function splitDescription(text: string): [string, string] {
@@ -91,9 +92,7 @@ export function BrandedProjectHero({ project, theme }: { project: Project; theme
       {theme.look === "gicleeClub" ? <GicleeScan /> : null}
       {theme.look === "nuData" ? <NuDataScallop /> : null}
       <div className={styles.kicker}>
-        <h1>{theme.splitTitle && project.title.includes(": ")
-          ? <>{project.title.slice(0, project.title.indexOf(": ") + 1)}<br />{project.title.slice(project.title.indexOf(": ") + 2)}</>
-          : project.title}</h1>
+        <h1><ProjectTitle title={project.title} split={theme.splitTitle} /></h1>
         <span>{project.categories.slice(0, 3).join(" · ")}</span>
       </div>
 

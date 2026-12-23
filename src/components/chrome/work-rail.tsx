@@ -7,6 +7,7 @@ import { Media } from "@/components/project-media";
 import { VivianThumbnail } from "@/components/vivian-thumbnail";
 import { useScrollProgress } from "@/components/chrome/scene";
 import { projectHref, type WorkCard } from "@/data/work-index";
+import { ProjectTitle } from "@/components/project-title";
 
 /**
  * Pinned horizontal rail: vertical scrolling slides the track sideways. The
@@ -96,9 +97,9 @@ export function WorkRail({ cards }: { cards: WorkCard[] }) {
                 <div className="mt-5 flex items-start justify-between gap-6">
                   <h3 className="text-[clamp(1.6rem,3.2vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
                     <span className="dt-swap">
-                      <span>{card.title}</span>
+                      <span><ProjectTitle title={card.title} split={card.titleBreak} /></span>
                       <span className="dt-italic" aria-hidden>
-                        {card.title}
+                        <ProjectTitle title={card.title} split={card.titleBreak} />
                       </span>
                     </span>
                   </h3>
