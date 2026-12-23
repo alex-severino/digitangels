@@ -31,7 +31,7 @@ export function GicleePreflightSection() {
     <section id="preflight" className={`${styles.caseStudy} ${styles.engine}`} aria-labelledby="preflight-title">
       <div className={styles.lead}>
         <div>
-          <p className={styles.sectionLabel}>The Preflight engine</p>
+          <p className={styles.sectionLabel}>How it works</p>
           <h2 id="preflight-title">Before the ink</h2>
         </div>
         <p>
@@ -55,6 +55,33 @@ export function GicleePreflightSection() {
           </li>
         ))}
       </ol>
+
+      <section id="preflight-results" className={styles.benchmark} aria-labelledby="preflight-benchmark">
+        <div className={styles.benchmarkLead}>
+          <p className={styles.sectionLabel}>Evaluation results · Preflight Evaluation Lab</p>
+          <h3 id="preflight-benchmark">Measured against a specialist</h3>
+          <p>
+            We froze 80 synthetic print files with 16 kinds of defect and ran the
+            production engine, a live GPT-6 Luna hybrid and a blinded studio
+            specialist on the same bytes. The engine found every planted defect.
+            The specialist reached the same findings on all 20 unseen files and
+            agreed with the studio&rsquo;s routing policy on 19. The model matched
+            every decision and added guidance and questions, so the code decides
+            and the model explains.
+          </p>
+          <a href={EVALUATION} className={styles.textLink}>
+            Read the evaluation <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <dl className={styles.benchmarkStats}>
+          {benchmark.map(({ value, label }) => (
+            <div key={value}>
+              <dt>{value}</dt>
+              <dd>{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <aside className={styles.finding} aria-labelledby="giclee-example">
         <div className={styles.measurement}>
@@ -86,33 +113,6 @@ export function GicleePreflightSection() {
           check and report work locally on their own.
         </p>
       </div>
-
-      <section className={styles.benchmark} aria-labelledby="preflight-benchmark">
-        <div className={styles.benchmarkLead}>
-          <p className={styles.sectionLabel}>Preflight Evaluation Lab</p>
-          <h3 id="preflight-benchmark">Measured against a specialist</h3>
-          <p>
-            We froze 80 synthetic print files with 16 kinds of defect and ran the
-            production engine, a live GPT-6 Luna hybrid and a blinded studio
-            specialist on the same bytes. The engine found every planted defect.
-            The specialist reached the same findings on all 20 unseen files and
-            agreed with the studio&rsquo;s routing policy on 19. The model matched
-            every decision and added guidance and questions, so the code decides
-            and the model explains.
-          </p>
-          <a href={EVALUATION} className={styles.textLink}>
-            Read the evaluation <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <dl className={styles.benchmarkStats}>
-          {benchmark.map(({ value, label }) => (
-            <div key={value}>
-              <dt>{value}</dt>
-              <dd>{label}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
     </section>
   );
 }

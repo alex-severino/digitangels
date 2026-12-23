@@ -502,3 +502,65 @@
   .replay[data-animating] .step:not([data-shown]) { opacity: 1; transform: none; }
   .replayControls .again { display: none; }
 }
+
+/* Chapter dividers: Vivian AI, Preflight Engine and MCP are separate products. */
+.chapter {
+  position: relative;
+  padding: clamp(3.5rem, 8vw, 8.5rem) var(--edge) clamp(2.5rem, 5vw, 5rem);
+  background: #1b1022;
+  color: #fcf8ff;
+  scroll-margin-top: 4.5rem;
+}
+
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--vivian);
+}
+
+.chapterNumber {
+  font-family: var(--mono);
+  font-size: clamp(0.72rem, 0.95vw, 0.82rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d7bafa;
+}
+
+.chapterNumber span { color: #fcf8ff80; }
+
+.chapterTitle {
+  margin-block: clamp(0.8rem, 2vw, 1.6rem) clamp(1.6rem, 4vw, 3.5rem);
+  font-size: clamp(3.6rem, 11vw, 11.5rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+}
+
+.chapterBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.35rem, 5vw, 6rem);
+  padding-top: clamp(1rem, 2vw, 1.6rem);
+  border-top: 1px solid #fcf8ff33;
+}
+
+.chapterBody p { max-width: 40rem; font-size: clamp(1.05rem, 1.6vw, 1.45rem); line-height: 1.45; }
+.chapterBody ul { display: flex; flex-wrap: wrap; align-content: start; gap: 0.5rem; list-style: none; }
+.chapterBody a {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #fcf8ff4d;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chapterBody a:hover { border-color: #d7bafa; color: #d7bafa; }
+
+@media (max-width: 700px) {
+  .chapterBody { grid-template-columns: minmax(0, 1fr); }
+}

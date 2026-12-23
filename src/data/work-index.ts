@@ -59,7 +59,7 @@ export const workCards: WorkCard[] = [
       height: 900,
     },
     motion: "vivian-thumbnail",
-    tags: ["agentic AI", "print preflight", "retrieval evaluation"],
+    tags: ["agentic AI", "print preflight", "MCP"],
     naturalColor: true,
   },
   {

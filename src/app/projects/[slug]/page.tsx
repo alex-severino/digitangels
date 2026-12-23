@@ -61,7 +61,7 @@ export async function generateMetadata({
     };
   }
   if (slug === "giclee-club-vivian") {
-    const description = "How Digitangels designed Vivian AI for fine art printing, from Giclée Club’s local Preflight checker to cited answers and a human-reviewed retrieval benchmark.";
+    const description = "How Digitangels built three AI products for Giclée Club: Vivian AI with cited answers, the Preflight engine benchmarked against a studio specialist, and an MCP server for other assistants.";
     const image = {
       url: new URL("/projects/giclee-club-vivian/social.png", siteOrigin).href,
       width: 1200,

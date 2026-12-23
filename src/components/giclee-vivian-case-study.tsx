@@ -15,13 +15,48 @@ import { vivianTraces } from "@/data/vivian-traces";
 import styles from "./giclee-vivian.module.css";
 
 const sections = [
-  { id: "experience", label: "Product experience" },
-  { id: "preflight", label: "Preflight engine" },
-  { id: "architecture", label: "Architecture" },
-  { id: "retrieval-lab", label: "Retrieval Lab" },
-  { id: "orchestration-lab", label: "Orchestration Lab" },
+  { id: "vivian-ai", label: "01 Vivian AI" },
+  { id: "preflight-engine", label: "02 Preflight Engine" },
+  { id: "mcp", label: "03 MCP" },
   { id: "decisions", label: "Product decisions" },
 ];
+
+const chapters = {
+  vivian: {
+    id: "vivian-ai",
+    number: "01",
+    title: "Vivian AI",
+    summary: "An art and printing guide in the Giclée Club app. She answers from the studio’s published guidance, calculates print sizes with tools and cites every claim.",
+    parts: [["Product experience", "#experience"], ["Architecture", "#architecture"], ["Retrieval Lab", "#retrieval-lab"], ["Orchestration Lab", "#orchestration-lab"]],
+  },
+  preflight: {
+    id: "preflight-engine",
+    number: "02",
+    title: "Preflight Engine",
+    summary: "A product of its own: the file checker on gicleeclub.com. Deterministic code reads the artwork in the browser and routes it, and a live benchmark measured it against a studio specialist.",
+    parts: [["How it works", "#preflight"], ["Evaluation results", "#preflight-results"], ["Agent investigation", "#giclee-example"]],
+  },
+  mcp: {
+    id: "mcp",
+    number: "03",
+    title: "MCP",
+    summary: "A Model Context Protocol server that brings the gallery, print calculations and the file inspector to other assistants, such as Claude and ChatGPT.",
+    parts: [["Desktop transport", "#mcp-desktop"], ["Streamable HTTP", "#mcp-http"], ["Distribution", "#mcp-distribution"]],
+  },
+} as const;
+
+function Chapter({ id, number, title, summary, parts }: (typeof chapters)[keyof typeof chapters]) {
+  return (
+    <header id={id} className={styles.chapter}>
+      <p className={styles.chapterNumber}>Chapter {number} <span>/ 03</span></p>
+      <h2 className={styles.chapterTitle}>{title}</h2>
+      <div className={styles.chapterBody}>
+        <p>{summary}</p>
+        <ul>{parts.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>
+      </div>
+    </header>
+  );
+}
 
 function VivianExperience() {
   return (
@@ -192,7 +227,7 @@ function VivianInteroperability() {
 
       <div className={styles.interopModes}>
         <div>
-          <h3>Desktop transport</h3>
+          <h3 id="mcp-desktop">Desktop transport</h3>
           <p>
             The local server uses standard input and output. An MCP client test exercised
             gallery search, print calculations and the local TIFF inspector. Studio and
@@ -201,7 +236,7 @@ function VivianInteroperability() {
           </p>
         </div>
         <div>
-          <h3>Streamable HTTP prototype</h3>
+          <h3 id="mcp-http">Streamable HTTP prototype</h3>
           <p>
             A local HTTP test exercised the smaller server with gallery search and artwork
             lookup, print-size tools and studio requirements. It serves a versioned snapshot
@@ -211,7 +246,7 @@ function VivianInteroperability() {
       </div>
 
       <div className={styles.editorialRow}>
-        <h3>Proposed distribution</h3>
+        <h3 id="mcp-distribution">Proposed distribution</h3>
         <p>
           Claude and ChatGPT could offer the same specialist capabilities inside a conversation.
           Wider distribution would need client-specific validation, user authentication and
@@ -247,8 +282,9 @@ export function GicleeVivianCaseStudy() {
             <p>
               A general chatbot can give a plausible rule of thumb. The artist still
               needs the actual pixel dimensions, the studio’s published requirements
-              and a printmaker’s eye on the finished result. We designed Vivian and
-              Preflight to bring those pieces into the same decision.
+              and a printmaker’s eye on the finished result. We built three connected
+              products to bring those pieces into the same decision: Vivian, the
+              Preflight engine and an MCP server for other assistants.
             </p>
           </div>
         </div>
@@ -292,14 +328,19 @@ export function GicleeVivianCaseStudy() {
         </ul>
       </section>
 
+      <Chapter {...chapters.vivian} />
       <VivianExperience />
-      <GicleePreflightSection />
       <VivianArchitecture />
       <VivianRetrieval />
       <VivianRetrievalLab />
       <VivianHumanReview />
       <VivianOrchestration />
       <VivianOrchestrationLab />
+
+      <Chapter {...chapters.preflight} />
+      <GicleePreflightSection />
+
+      <Chapter {...chapters.mcp} />
       <VivianInteroperability />
 
       <section id="decisions" className={`${styles.section} ${styles.decisions}`} aria-labelledby="decisions-title">

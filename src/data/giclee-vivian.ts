@@ -43,11 +43,11 @@ export type VivianTrace = {
 export const gicleeVivian: Project = {
   slug: "giclee-club-vivian",
   folder: "giclee-club-vivian",
-  title: "Giclée Club: Vivian AI",
+  title: "Giclée Club: Vivian AI, Preflight Engine and MCP",
   description:
-    "Ask Vivian which paper suits your work, how large you can print it and how to prepare the file. She draws on the studio’s published guidance and calculates from the dimensions you give her. Preflight checks the artwork in your browser and gives you a report to review with a printmaker.",
-  roles: ["Product strategy and design", "AI architecture", "Retrieval and evaluation"],
-  categories: ["AI PRODUCT", "FINE ART PRINTING"],
+    "Three connected AI products for a fine art print studio. Vivian answers questions about paper, print size and file preparation from the studio’s published guidance. The Preflight engine checks artwork in the browser and was benchmarked against a studio specialist. An MCP server brings the same tools to other assistants.",
+  roles: ["Product strategy and design", "AI architecture", "Retrieval and evaluation", "Benchmark design"],
+  categories: ["AI PRODUCT", "PRINT PREFLIGHT", "MCP"],
   rows: [],
 };
 
