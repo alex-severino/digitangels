@@ -91,7 +91,9 @@ export function BrandedProjectHero({ project, theme }: { project: Project; theme
       {theme.look === "gicleeClub" ? <GicleeScan /> : null}
       {theme.look === "nuData" ? <NuDataScallop /> : null}
       <div className={styles.kicker}>
-        <h1>{project.title}</h1>
+        <h1>{theme.splitTitle && project.title.includes(": ")
+          ? <>{project.title.slice(0, project.title.indexOf(": ") + 1)}<br />{project.title.slice(project.title.indexOf(": ") + 2)}</>
+          : project.title}</h1>
         <span>{project.categories.slice(0, 3).join(" · ")}</span>
       </div>
 

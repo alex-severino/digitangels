@@ -10,12 +10,15 @@ export type ProjectHeroTheme = {
   sectionLink?: { href: `#${string}`; label: string };
   /** Shown in the header beside the summary, e.g. confidentiality. */
   note?: string;
+  /** Break the title after its first colon, giving a client line and a product line. */
+  splitTitle?: boolean;
 };
 
 export const gicleeVivianTheme = {
   look: "gicleeClub",
   headline: { lead: "Ask first.", accent: "Then print." },
   sectionLink: { href: "#vivian-ai", label: "Start with Vivian" },
+  splitTitle: true,
 } satisfies ProjectHeroTheme;
 
 export const projectHeroes: Partial<Record<string, ProjectHeroTheme>> = {
