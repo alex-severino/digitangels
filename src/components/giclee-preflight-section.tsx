@@ -2,6 +2,14 @@ import { GicleePreflightFilm } from "@/components/giclee-preflight-film";
 import styles from "./giclee-case-study.module.css";
 
 const FILE_CHECKER = "https://www.gicleeclub.com/ai-preflight";
+const EVALUATION = "https://github.com/alex-severino/preflight-engine-research/blob/main/FINAL_REPORT.md";
+
+const benchmark = [
+  { value: "80/80", label: "print files routed correctly against a frozen reference" },
+  { value: "0", label: "false findings across 62 planted defects" },
+  { value: "1.9 ms", label: "median check, against 28.6 s for a studio specialist" },
+  { value: "$0.035", label: "for the full live-AI run, 206 model requests" },
+];
 
 const workflow = [
   {
@@ -78,6 +86,33 @@ export function GicleePreflightSection() {
           check and report work locally on their own.
         </p>
       </div>
+
+      <section className={styles.benchmark} aria-labelledby="preflight-benchmark">
+        <div className={styles.benchmarkLead}>
+          <p className={styles.sectionLabel}>Preflight Evaluation Lab</p>
+          <h3 id="preflight-benchmark">Measured against a specialist</h3>
+          <p>
+            We froze 80 synthetic print files with 16 kinds of defect and ran the
+            production engine, a live GPT-6 Luna hybrid and a blinded studio
+            specialist on the same bytes. The engine found every planted defect.
+            The specialist reached the same findings on all 20 unseen files and
+            agreed with the studio&rsquo;s routing policy on 19. The model matched
+            every decision and added guidance and questions, so the code decides
+            and the model explains.
+          </p>
+          <a href={EVALUATION} className={styles.textLink}>
+            Read the evaluation <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <dl className={styles.benchmarkStats}>
+          {benchmark.map(({ value, label }) => (
+            <div key={value}>
+              <dt>{value}</dt>
+              <dd>{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </section>
   );
 }

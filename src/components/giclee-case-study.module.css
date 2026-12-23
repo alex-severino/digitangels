@@ -153,8 +153,42 @@
 .serviceNote p { max-width: 39rem; }
 .serviceMore { margin-top: clamp(0.6rem, 1.05vw, 1.25rem); }
 
+.benchmark {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.4fr);
+  gap: clamp(1rem, 5vw, 6rem);
+  margin-top: clamp(2.75rem, 7vw, 6rem);
+  padding-top: clamp(1rem, 2.5vw, 2.5rem);
+  border-top: 1px solid #1b102245;
+}
+
+.benchmarkLead h3 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.35rem, 2.5vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.benchmarkLead p:not(.sectionLabel) { max-width: 30rem; margin-bottom: 1.4rem; font-size: clamp(1rem, 1.22vw, 1.13rem); line-height: 1.5; }
+.benchmarkLead .sectionLabel { color: var(--purple); }
+
+.benchmarkStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-content: start;
+}
+
+.benchmarkStats div { min-width: 0; padding-top: 0.9rem; border-top: 3px solid var(--purple); }
+.benchmarkStats div:nth-child(2) { border-color: #a75bd2; }
+.benchmarkStats div:nth-child(3) { border-color: #176c5a; }
+.benchmarkStats div:nth-child(4) { border-color: var(--ink); }
+.benchmarkStats dt { font-size: clamp(2.6rem, 5.5vw, 5.5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--purple); }
+.benchmarkStats dd { max-width: 18rem; margin-top: 0.55rem; font-size: 0.98rem; line-height: 1.4; }
+
 @media (max-width: 700px) {
-  .lead, .workflow, .finding, .serviceNote { grid-template-columns: minmax(0, 1fr); }
+  .lead, .workflow, .finding, .serviceNote, .benchmark { grid-template-columns: minmax(0, 1fr); }
   .workflow { gap: 0.4rem; }
   .workflow li { padding-block: 0.8rem 1rem; }
   .serviceNote h3 { max-width: none; }
