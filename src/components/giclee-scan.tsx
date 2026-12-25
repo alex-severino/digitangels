@@ -57,9 +57,10 @@ function paintPatterns(ctx: CanvasRenderingContext2D) {
 
   ctx.strokeStyle = "#ff7ac0";
   ctx.lineWidth = 1.15;
-  for (let ring = 0; ring < 4; ring++) {
+  // A chain centred on the board, running off both edges by the same amount, so any crop cuts it evenly.
+  for (let ring = -3; ring <= 3; ring++) {
     ctx.beginPath();
-    ctx.ellipse(101, 22 + ring * 17, 5.6, 7.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(101, 50 + ring * 17, 5.6, 7.6, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
 

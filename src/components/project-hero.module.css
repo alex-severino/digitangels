@@ -150,14 +150,116 @@
 }
 
 .gicleeBranding .title em {
+  display: grid;
+  isolation: isolate;
   width: fit-content;
-  margin: -0.14em -0.1em -0.1em -0.03em;
-  padding: 0.14em 0.1em 0.1em 0.03em;
-  /* Deeper stops of the brand gradient keep every letter above 4.5:1 on white. */
-  background: linear-gradient(98deg, #5000b4, #7241ff 35%, #d81b60 75%, #c2410c);
+  margin: -0.3em -0.12em -0.2em -0.05em;
+}
+
+/* The ink only paints inside its box: pad past the i's dot, the t and the p's tail. */
+.gicleeBranding .title em > span { grid-area: 1 / 1; padding: 0.3em 0.12em 0.2em 0.05em; }
+
+/* The finished ink. Deeper stops of the brand gradient keep every letter above 4.5:1 on white;
+   mirrored across twice the width so the ink can drift back and forth. */
+.ink {
+  background: linear-gradient(98deg, #5000b4, #7241ff 17.5%, #d81b60 37.5%, #c2410c 50%, #d81b60 62.5%, #7241ff 82.5%, #5000b4) 0 0 / 200% 100%;
   background-clip: text;
   color: transparent;
+  transition: opacity 0.45s ease;
+  animation: gb-ink-in 0.9s ease 1.45s backwards, gb-ink 9s ease-in-out 2.4s infinite alternate;
 }
+
+/* Three process plates, multiplied like ink on paper. They start out of register,
+   slide into place, then give way to the finished ink. */
+.plate {
+  mix-blend-mode: multiply;
+  opacity: 0;
+  translate: calc(var(--mx, 0) * var(--px) * 0.11em) calc(var(--my, 0) * var(--py) * 0.11em);
+  transition: opacity 0.45s ease, translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: gb-plate-in 2s cubic-bezier(0.2, 0.75, 0.15, 1) 0.15s backwards;
+}
+
+.plateC { --ox: -0.1em; --oy: -0.05em; --px: -1; --py: -0.7; color: #00aeef; }
+.plateM { --ox: 0.09em; --oy: 0.06em; --px: 0.9; --py: 0.8; color: #ec008c; animation-delay: 0.25s; }
+.plateY { --ox: 0.05em; --oy: -0.09em; --px: 0.4; --py: -1; color: #ffe100; animation-delay: 0.35s; }
+
+/* Point at the headline and the plates come apart, following the pointer. */
+.gicleeBranding .title:hover .plate { opacity: 0.92; }
+.gicleeBranding .title:hover .ink { opacity: 0.18; }
+
+/* ── The background: the accent dealt in five violets, and a sunburst wheel cut by the page edge ── */
+.accents {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(160deg, #fff 35%, #f8f3ff);
+}
+
+/* The wheel: centred on the right edge, rising from the violet band, turning slowly. */
+.wheel {
+  position: absolute;
+  right: calc(clamp(15rem, 34vw, 40rem) * -1);
+  bottom: calc(clamp(17rem, 39vw, 46rem) * -1);
+  width: clamp(30rem, 68vw, 80rem);
+  height: auto;
+  overflow: visible;
+  fill: #c77dea;
+  animation: gb-wheel-in 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+
+.wheelSpin { transform-origin: 0 0; animation: gb-spin 80s linear 1.8s infinite; }
+
+.deck {
+  position: absolute;
+  top: calc(var(--top) + clamp(1.5rem, 3vw, 3.5rem));
+  left: calc(var(--edge) + clamp(19rem, 42vw, 41rem));
+  width: clamp(8rem, 16vw, 16rem);
+}
+
+.deck span {
+  display: block;
+  aspect-ratio: 70 / 21.8;
+  margin-bottom: clamp(1.4rem, 2.8vw, 2.8rem);
+  background: var(--c);
+  rotate: -17.29deg;
+  animation:
+    gb-deal 1.8s cubic-bezier(0.25, 1.35, 0.4, 1) calc(0.5s + var(--i) * 0.26s) both,
+    gb-sway 5s ease-in-out calc(3.6s + var(--i) * 0.18s) infinite;
+}
+
+@keyframes gb-deal {
+  from { opacity: 0; transform: translateX(60vw) rotate(-40deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gb-sway { 50% { translate: clamp(0.6rem, 1.4vw, 1.4rem) 0; } }
+@keyframes gb-wheel-in {
+  from { opacity: 0; transform: scale(0.4) rotate(-120deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gb-spin { to { transform: rotate(360deg); } }
+
+.gicleeBranding .summary p { max-width: 31rem; font-size: clamp(1rem, 1.32vw, 1.22rem); line-height: 1.5; }
+
+/* The plates spin up into place from a quarter turn, then the finished ink covers them. */
+@keyframes gb-plate-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes gb-ink-in {
+  from { opacity: 0; filter: blur(0.04em); }
+  to { opacity: 1; filter: none; }
+}
+
+@keyframes gb-ink {
+  from { background-position: 0 0; }
+  to { background-position: 100% 0; }
+}
+
+
+
 
 .gicleeBranding .details {
   --ink: #fff;
@@ -374,17 +476,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::before, .hero::after, .nuDot, .nuBlob, .nuStar, .awu .title em { animation: none; }
+  .hero::before, .hero::after, .nuDot, .nuBlob, .nuStar, .awu .title em,
+  .ink, .plate, .deck span, .wheel, .wheelSpin { animation: none; }
+  .gicleeBranding .title:hover .plate { opacity: 0; }
+  .gicleeBranding .title:hover .ink { opacity: 1; }
 }
 
 @media (forced-colors: active) {
-  .gicleeClub .title em, .gicleeBranding .title em { background: none; color: CanvasText; }
+  .gicleeClub .title em, .ink { background: none; color: CanvasText; }
+  .plate { display: none; }
 }
 
 @media (max-width: 800px) {
   .heroLead, .details { grid-template-columns: minmax(0, 1fr); }
   .title { font-size: clamp(3.65rem, 12.1vw, 7rem); }
   .nuSignal { display: none; }
+  .deck { top: calc(var(--top) + clamp(5.4rem, 27vw, 9.2rem)); left: auto; right: var(--edge); width: 24vw; }
+  .deck span { margin-bottom: 0.3rem; }
+  .deck span:nth-child(n + 4) { display: none; }
+  .wheel { right: -50vw; bottom: -26vw; width: 100vw; }
 }
 
 @media (max-width: 470px) {

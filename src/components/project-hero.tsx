@@ -82,8 +82,48 @@ function NuDataSignal() {
   );
 }
 
+/** Two elements from the identity, as on the Vivian thumbnail: the accent in its five violets, dealt
+ * in one after another, and a sunburst wheel the page edge cuts through its centre. */
+const ACCENT_TINTS = ["#5000b4", "#7241ff", "#9b6dff", "#c4a3ff", "#eadbff"];
+const WHEEL_RAYS = Array.from({ length: 24 }, (_, i) => i * 15);
+
+function GicleeAccents() {
+  return (
+    <div className={styles.accents} aria-hidden="true">
+      <svg className={styles.wheel} viewBox="-60 -60 120 120">
+        <g className={styles.wheelSpin}>
+          {WHEEL_RAYS.map((angle) => (
+            <rect key={angle} x={-3.5} y={14} width={7} height={46} transform={`rotate(${angle})`} />
+          ))}
+        </g>
+      </svg>
+      <div className={styles.deck}>
+        {ACCENT_TINTS.map((color, i) => (
+          <span key={color} style={{ "--c": color, "--i": i } as CSSProperties} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The accent word printed like a press: cyan, magenta and yellow plates slide into
+ * register, then the brand gradient inks over them. Pointing at the headline pulls
+ * the plates apart again.
+ */
+function PressWord({ word }: { word: string }) {
+  return (
+    <>
+      <span className={`${styles.plate} ${styles.plateC}`} aria-hidden="true">{word}</span>
+      <span className={`${styles.plate} ${styles.plateM}`} aria-hidden="true">{word}</span>
+      <span className={`${styles.plate} ${styles.plateY}`} aria-hidden="true">{word}</span>
+      <span className={styles.ink}>{word}</span>
+    </>
+  );
+}
+
 export function BrandedProjectHero({ project, theme }: { project: Project; theme: ProjectHeroTheme }) {
-  const [summary, rest] = splitDescription(project.description);
+  const [summary, rest] = theme.wholeSummary ? [project.description, ""] : splitDescription(project.description);
   const link = theme.sectionLink ?? project.link;
   const externalLink = !theme.sectionLink;
 
@@ -91,6 +131,7 @@ export function BrandedProjectHero({ project, theme }: { project: Project; theme
     <header className={`${styles.hero} ${styles[theme.look]}`}>
       {theme.look === "gicleeClub" ? <GicleeScan /> : null}
       {theme.look === "nuData" ? <NuDataScallop /> : null}
+      {theme.look === "gicleeBranding" ? <GicleeAccents /> : null}
       <div className={styles.kicker}>
         <h1><ProjectTitle title={project.title} split={theme.splitTitle} /></h1>
         <span>{project.categories.slice(0, 3).join(" · ")}</span>
@@ -98,7 +139,8 @@ export function BrandedProjectHero({ project, theme }: { project: Project; theme
 
       <div className={styles.heroLead}>
         <p className={styles.title}>
-          {theme.headline.lead} <em>{theme.headline.accent}</em>
+          {theme.headline.lead}{" "}
+          <em>{theme.look === "gicleeBranding" ? <PressWord word={theme.headline.accent} /> : theme.headline.accent}</em>
         </p>
         {theme.look === "nuData" ? <NuDataSignal /> : null}
         <div className={styles.summary}>
@@ -116,6 +158,7 @@ export function BrandedProjectHero({ project, theme }: { project: Project; theme
           ) : null}
         </div>
       </div>
+
 
       <div className={styles.details}>
         {rest ? <p>{rest}</p> : <span />}

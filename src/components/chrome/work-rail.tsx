@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { DvorPour } from "@/components/dvor-pour";
 import { Media } from "@/components/project-media";
 import { VivianThumbnail } from "@/components/vivian-thumbnail";
+import { LovelaceThumbnail } from "@/components/lovelace-thumbnail";
 import { useScrollProgress } from "@/components/chrome/scene";
 import { projectHref, type WorkCard } from "@/data/work-index";
 import { ProjectTitle } from "@/components/project-title";
@@ -84,6 +85,8 @@ export function WorkRail({ cards }: { cards: WorkCard[] }) {
                       <DvorPour className="h-full w-full" />
                     ) : card.motion === "vivian-thumbnail" ? (
                       <VivianThumbnail className="h-full w-full" />
+                    ) : card.motion === "lovelace-heart" ? (
+                      <LovelaceThumbnail />
                     ) : (
                       <Media
                         item={card.thumbnail}

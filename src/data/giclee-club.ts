@@ -13,24 +13,22 @@ export const preflightFilm = {
   alt: "Illustration of artwork inspection, print calculations and the studio hand-off",
 } satisfies MediaItem;
 
-export const serviceVisuals: MediaRow[] = [
-  [{ type: "image", src: "/projects/giclee_club_ecommerce/05.2.png" }],
-];
+const service = (file: string, alt: string): MediaItem =>
+  file.endsWith(".mp4")
+    ? { type: "video", src: `/projects/giclee_club_ecommerce/${file}`, poster: `/projects/giclee_club_ecommerce/${file.replace(".mp4", ".jpg")}`, alt }
+    : { type: "image", src: `/projects/giclee_club_ecommerce/${file}`, alt };
 
-export const filePreparationVisuals: MediaRow[] = [
-  [{ type: "video", src: "/projects/giclee_club_ecommerce/04.mp4" }],
+/** The website and e-commerce work after the brand gallery, as on angelinaseverino.com/giclee-club. */
+export const serviceRows: MediaRow[] = [
+  [service("05.2.png", "Giclée Club print service pages")],
+  [service("04.mp4", "Giclée Club’s Hahnemühle papers page on two phones")],
   [
-    { type: "image", src: "/projects/giclee_club_ecommerce/05.1.jpg" },
-    { type: "image", src: "/projects/giclee_club_ecommerce/06.png" },
+    service("05.1.jpg", "Giclée Club file preparation pages"),
+    service("06.png", "Giclée Club’s cohesive e-commerce pages, printing services and artist stories"),
   ],
-  [{ type: "video", src: "/projects/giclee_club_ecommerce/07.mp4" }],
+  [service("07.mp4", "A floating phone showing Giclée Club’s ICC colour profiles page in motion")],
+  [service("12.png", "Earlier studies for the layout and typography of the print service pages")],
 ];
-
-export const serviceContactSheet: MediaItem = {
-  type: "image",
-  src: "/projects/giclee_club_ecommerce/12.png",
-  alt: "Earlier studies for the layout and typography of the print service pages",
-};
 
 const branding = (file: string, alt?: string): MediaItem =>
   file.endsWith(".mp4")
@@ -42,7 +40,7 @@ export const gicleeClubBranding: Project = {
   folder: "giclee_club_branding",
   title: "Giclée Club: Brand and Product",
   description:
-    "Giclée Club is a platform for visual artists looking to print and sell Fine Art prints of their work. Inspired by the term \"Giclée,\" synonymous with the highest museum-quality printing, we created a brand identity that resonates with visual artists seeking excellence. Digitangels drew inspiration from the classical test print page to create a cohesive visual identity, where every design element was thoughtfully derived from the Giclée Club logo. The acute accent on the é became a key symbol, representing the brand’s French roots and commitment to refinement. We also developed a broad, gradient-rich color palette that captures the endless possibilities of Giclée printing, ensuring that both artists and art lovers experience a visually satisfying journey on the platform. This work emphasised the importance of cohesive product branding, where the e-commerce platform was meticulously designed to align with and enhance the overall brand identity.",
+    "The Brand and Product design brings Giclée Club’s promise of museum-quality printing into every touchpoint, from choosing archival papers and preparing artwork with AI-assisted file checks to branded packaging and certificates of authenticity. A colourful and sharp visual language makes a specialist service feel approachable while reinforcing confidence in the finished print.",
   link: { label: "Visit the print house", href: "https://www.gicleeclub.com" },
   roles: [
     "Naming",

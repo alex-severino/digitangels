@@ -115,7 +115,9 @@
 .dt-swap {
   display: inline-grid;
   overflow: hidden;
-  padding-right: 0.12em;
+  /* Room for accents (é) and descenders, given back so the line box is unchanged. */
+  margin: -0.24em 0 -0.16em;
+  padding: 0.24em 0.12em 0.16em 0;
   vertical-align: bottom;
 }
 
@@ -137,13 +139,13 @@
 }
 
 .dt-swap > span:last-child {
-  transform: translateY(110%);
+  transform: translateY(calc(100% + 0.5em));
   opacity: 0;
   pointer-events: none;
 }
 
 .group:hover .dt-swap > span:first-child {
-  transform: translateY(-110%);
+  transform: translateY(calc(-100% - 0.5em));
 }
 
 .group:hover .dt-swap > span:last-child {

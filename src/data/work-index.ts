@@ -13,7 +13,7 @@ export type WorkCard = {
    */
   matte?: string;
   /** Animated thumbnail rendered in place of `thumbnail` on the work rail. */
-  motion?: "dvor-pour" | "vivian-thumbnail";
+  motion?: "dvor-pour" | "vivian-thumbnail" | "lovelace-heart";
   /** Break the title after its first colon: client, then products. */
   titleBreak?: boolean;
 };
@@ -90,6 +90,7 @@ export const workCards: WorkCard[] = [
       height: 1000,
     },
     tags: ["AI product", "mobile app", "brand identity"],
+    motion: "lovelace-heart",
     naturalColor: true,
   },
   {

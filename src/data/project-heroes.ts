@@ -12,6 +12,8 @@ export type ProjectHeroTheme = {
   note?: string;
   /** Break the title after its first colon, giving a client line and a product line. */
   splitTitle?: boolean;
+  /** Show the whole description beside the headline instead of splitting it after the first sentence. */
+  wholeSummary?: boolean;
 };
 
 export const gicleeVivianTheme = {
@@ -25,6 +27,7 @@ export const projectHeroes: Partial<Record<string, ProjectHeroTheme>> = {
   "giclee-club": {
     look: "gicleeBranding",
     headline: { lead: "Made to", accent: "print" },
+    wholeSummary: true,
   },
   "nu-data": {
     look: "nuData",

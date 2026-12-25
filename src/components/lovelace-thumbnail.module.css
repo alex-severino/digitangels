@@ -1,0 +1,90 @@
+/* The portfolio card: pink grid, stacked wordmark, two phones and the beating heart. */
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: #ffa8d5;
+  background-image: linear-gradient(#0000000f 1px, transparent 1px), linear-gradient(90deg, #0000000f 1px, transparent 1px);
+  background-size: 11% 16%;
+}
+
+.word {
+  position: absolute;
+  top: 50%;
+  left: 7%;
+  margin-left: -0.034em;
+  color: #17161c;
+  /* Set like the app's wordmark: the system face at its heaviest weight, tight and stacked. */
+  font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 7.6cqw;
+  font-weight: 900;
+  letter-spacing: -0.074em;
+  line-height: 0.85;
+  transform: translateY(-50%);
+}
+
+.phone {
+  position: absolute;
+  overflow: hidden;
+  width: 24%;
+  aspect-ratio: 560 / 1218;
+  border-radius: 2.4cqw;
+  background: #111;
+  box-shadow: 0 26px 50px -18px #5a1d3f99;
+}
+
+.phone img {
+  position: absolute;
+  top: 1.6%;
+  left: 3.5%;
+  width: 93%;
+  height: auto;
+  border-radius: 1.9cqw;
+}
+
+.phone img + img { opacity: 0; }
+.front { top: 12%; left: 52%; z-index: 2; rotate: -7deg; }
+.back { top: 6%; left: 73%; rotate: 6deg; }
+
+/* The heart's final place; it starts scaled up to fill the card's centre. */
+.zoom {
+  position: absolute;
+  z-index: 3;
+  top: 29%;
+  left: 32%;
+  width: 10%;
+  transform-origin: 50% 50%;
+}
+
+.mark { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 8px 14px #0003); }
+.trace { opacity: 0; }
+.trace path { fill: none; stroke: #111; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:not([data-play]) .zoom { transform: translate(130%, 100%) scale(5.2); }
+  .card:not([data-play]) .logo, .card:not([data-play]) .word, .card:not([data-play]) .phone { opacity: 0; }
+
+  .card[data-play] .zoom { animation: ll-zoom 1.1s cubic-bezier(0.65, 0, 0.25, 1) 2.3s both; }
+  .card[data-play] .heart { animation: ll-draw 1.2s ease-in-out both; }
+  .card[data-play] .lace { animation: ll-draw 1.1s ease-in-out 0.5s both; }
+  .card[data-play] .trace { animation: ll-trace 2.1s linear both; }
+  .card[data-play] .logo { animation: ll-fill 2.1s linear both; }
+  .card[data-play] .mark { animation: ll-beat 2.4s ease-in-out 3.5s infinite; }
+  .card[data-play] .word { animation: ll-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 2.9s both; }
+  .card[data-play] .front { animation: ll-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 2.8s both; }
+  .card[data-play] .back { animation: ll-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 3s both; }
+  /* The lower screen stays put; the upper one fades in over it and away again, so a phone is never dark. */
+  .phone img + img { animation: ll-swap 8s ease-in-out -4s infinite; }
+  .back img + img { animation-delay: -6s; }
+}
+
+@keyframes ll-zoom { from { transform: translate(130%, 100%) scale(5.2); } to { transform: none; } }
+@keyframes ll-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ll-trace { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ll-fill { 0%, 84% { opacity: 0; } 92%, 100% { opacity: 1; } }
+@keyframes ll-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } 36% { transform: scale(1.07); } }
+@keyframes ll-in { from { opacity: 0; translate: -8% 0; } }
+@keyframes ll-rise { from { opacity: 0; translate: 0 30%; } }
+@keyframes ll-swap { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
